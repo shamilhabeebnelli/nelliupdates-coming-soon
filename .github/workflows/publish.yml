@@ -3,15 +3,31 @@ name: Publish a brief
 # Self-hosted Nelli Updates pipeline. Runs on its own: no agent, no external
 # service beyond the model endpoint the owner configures in repo secrets.
 #
+# How it schedules itself: GitHub's 15-minute cron proved unreliable on this
+# repo (a schedule can be delayed or skipped), so the work is anchored on three
+# fires a day. Each of those starts a job that stays alive and publishes a
+# batch every 15 minutes until its window ends, then exits. Three fires a day
+# is a much smaller ask of GitHub's scheduler than 56, and each fire covers
+# four to five hours of publishing.
+#
+#   cron "30 2 * * *"  -> 08:00 IST, loops until 13:00 IST
+#   cron "30 7 * * *"  -> 13:00 IST, loops until 18:00 IST
+#   cron "30 12 * * *" -> 18:00 IST, loops until 22:00 IST
+#
+# The original "*/15 2-16 * * *" cron is kept as a secondary trigger: if
+# GitHub does fire it, it publishes a single batch. The nelli-publish
+# concurrency group makes the two paths queue behind each other, so nothing
+# ever publishes twice at the same moment.
+#
 # Turn it off: Actions tab -> this workflow -> "..." -> Disable workflow.
-# Change the cadence: edit the cron line below. GitHub cron is UTC.
-#   08:00-22:00 IST is 02:30-16:30 UTC, so "*/15 2-16 * * *" covers it; the
-#   script itself also refuses to publish outside 08:00-22:00 IST.
 # Run it by hand: Actions -> Publish a brief -> Run workflow. Leave "dry run"
 #   ticked to build without committing.
 
 on:
   schedule:
+    - cron: "30 2 * * *"
+    - cron: "30 7 * * *"
+    - cron: "30 12 * * *"
     - cron: "*/15 2-16 * * *"
   workflow_dispatch:
     inputs:
@@ -27,6 +43,11 @@ on:
         description: "Optional: override the model name for this run only"
         required: false
         type: string
+      loop_minutes:
+        description: "Optional: keep publishing every 15 min for this many minutes (0 = one batch)"
+        required: false
+        type: string
+        default: "0"
 
 permissions:
   contents: write
@@ -38,6 +59,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # A loop job must end well before GitHub's six-hour job limit.
+    timeout-minutes: 350
     steps:
       - name: Check out the site
         uses: actions/checkout@v4
@@ -47,10 +70,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Plan this run
+        run: |
+          loop=0
+          minutes=0
+          case "${{ github.event.schedule }}" in
+            "30 2 * * *")  loop=1; minutes=300 ;;
+            "30 7 * * *")  loop=1; minutes=300 ;;
+            "30 12 * * *") loop=1; minutes=240 ;;
+          esac
+          if [ -n "${{ inputs.loop_minutes }}" ] && [ "${{ inputs.loop_minutes }}" != "0" ]; then
+            loop=1; minutes="${{ inputs.loop_minutes }}"
+          fi
+          echo "LOOP=$loop" >> "$GITHUB_ENV"
+          echo "LOOP_MINUTES=$minutes" >> "$GITHUB_ENV"
+          echo "plan: loop=$loop minutes=$minutes trigger='${{ github.event.schedule }}'"
+
       - name: Run the pipeline
         env:
           MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
           MODEL_NAME: ${{ inputs.model || 'gemini-4-hydrogen' }}
           FORCE_STORY_URL: ${{ inputs.story_url }}
