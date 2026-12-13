@@ -99,6 +99,10 @@ jobs:
           PICK_MODEL: gemini-3.5-flash-lite
           # Hydrogen writes first; Groq only when the Hydrogen allowance is gone.
           GROQ_MODEL: openai/gpt-oss-120b
+          # Tonight Hydrogen and Flash Lite are both over their daily free
+          # allowance (Gemini RPD resets at midnight Pacific = 13:30 IST), so
+          # the chain starts on Groq. Delete this line when Hydrogen is back.
+          WRITER: groq
           ALL_HOURS: "1"
           PER_RUN: "2"
           FORCE_STORY_URL: ${{ inputs.story_url }}
