@@ -1,0 +1,54 @@
+name: Publish a brief
+
+# Self-hosted Nelli Updates pipeline. Runs on its own: no agent, no external
+# service beyond the model endpoint the owner configures in repo secrets.
+#
+# Turn it off: Actions tab -> this workflow -> "..." -> Disable workflow.
+# Change the cadence: edit the cron line below. GitHub cron is UTC.
+#   08:00-22:00 IST is 02:30-16:30 UTC, so "*/15 2-16 * * *" covers it; the
+#   script itself also refuses to publish outside 08:00-22:00 IST.
+# Run it by hand: Actions -> Publish a brief -> Run workflow. Leave "dry run"
+#   ticked to build without committing.
+
+on:
+  schedule:
+    - cron: "*/15 2-16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build only, do not commit or push"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nelli-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the pipeline
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL }}
+          MODEL_NAME: ${{ vars.MODEL_NAME }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        run: python tools/publish.py
+
+      - name: Show the result
+        if: always()
+        run: |
+          git --no-pager log --oneline -3
+          git --no-pager diff --stat HEAD~1 || true
