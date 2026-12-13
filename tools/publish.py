@@ -150,7 +150,7 @@ def similar(a, b):
     return len(ta & tb) / min(len(ta), len(tb))
 
 
-def call_model(messages, temperature=0.2, retries=2, model=None, base_url=None, api_key=None):
+def call_model(messages, temperature=0.2, retries=2, model=None, base_url=None, api_key=None, tries=None):
     if os.environ.get("STUB") == "1":
         seq = json.loads(os.environ.get("STUB_SEQ", "[]"))
         i = call_model.n
@@ -181,7 +181,7 @@ def call_model(messages, temperature=0.2, retries=2, model=None, base_url=None, 
                "response_format": {"type": "json_object"}}
     last = None
     # Extra attempts because a 429 consumes one without being a real failure.
-    for attempt in range(retries + 1 + 6):
+    for attempt in range((retries + 1 + 6) if tries is None else (tries + 1)):
         # Space calls out: the free tier throttles per minute, so a batch that
         # fires its calls back to back spends its time in 429 waits anyway.
         gap = float(os.environ.get("MODEL_MIN_GAP") or 13)
@@ -504,7 +504,7 @@ def main():
                 pick_models.append(w["model"])
         for m in pick_models:
             try:
-                pick_raw = call_model(model=m, messages=pick_messages)
+                pick_raw = call_model(model=m, messages=pick_messages, tries=0)
                 log("picker used %s" % m)
                 break
             except SystemExit as e:
@@ -597,7 +597,8 @@ def main():
                         {"role": "system", "content": rules},
                         {"role": "user", "content": "Source: %s\nHeadline: %s\n\nArticle text:\n%s%s"
                                                     % (_c["source"], _c["title"], _a, extra)},
-                    ], temperature=0.3, model=w["model"], base_url=w["base"], api_key=w["key"]))
+                    ], temperature=0.3, model=w["model"], base_url=w["base"],
+                       api_key=w["key"], tries=1))
                     ask.used = w
                     return out or {}
                 except SystemExit as e:
