@@ -161,10 +161,13 @@ def call_model(messages, temperature=0.2, retries=2):
     # Each provider keeps its own key in Actions secrets; pick by endpoint.
     # Several keys can be listed so a free-tier throttle (HTTP 429) moves to
     # the next one instead of failing the batch.
+    # Only keys that belong to this endpoint: a Groq key sent to Google (or the
+    # other way round) comes back as a hard 400, which would turn a throttle
+    # into a failed batch.
     if "googleapis.com" in base:
-        key_names = ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "MODEL_API_KEY"]
+        key_names = ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]
     else:
-        key_names = ["MODEL_API_KEY", "MODEL_API_KEY_2", "MODEL_API_KEY_3", "GEMINI_API_KEY"]
+        key_names = ["MODEL_API_KEY", "MODEL_API_KEY_2", "MODEL_API_KEY_3"]
     keys = [os.environ.get(n) for n in key_names]
     keys = [k for k in keys if k]
     if not keys:
@@ -176,7 +179,8 @@ def call_model(messages, temperature=0.2, retries=2):
     payload = {"model": model, "messages": messages, "temperature": temperature,
                "response_format": {"type": "json_object"}}
     last = None
-    for attempt in range(retries + 1):
+    # Extra attempts because a 429 consumes one without being a real failure.
+    for attempt in range(retries + 1 + 4):
         # Groq sits behind Cloudflare, which answers python-urllib's default
         # User-Agent with HTTP 403 error 1010. Identify the bot explicitly.
         req = urllib.request.Request(base + "/chat/completions", data=json.dumps(payload).encode(),
@@ -190,12 +194,18 @@ def call_model(messages, temperature=0.2, retries=2):
         except urllib.error.HTTPError as e:
             detail = e.read()[:300].decode("utf8", "ignore")
             last = "HTTP %s: %s" % (e.code, detail)
-            if e.code == 429 and len(keys) > 1:
-                key_i = (key_i + 1) % len(keys)
-                key = keys[key_i]
-                log("HTTP 429 from the endpoint; switching to key #%d of %d and retrying"
-                    % (key_i + 1, len(keys)))
-                time.sleep(5)
+            if e.code == 429:
+                # Free-tier throttle. Move to another key if there is one,
+                # otherwise wait out the minute rather than failing the batch.
+                if len(keys) > 1:
+                    key_i = (key_i + 1) % len(keys)
+                    key = keys[key_i]
+                    log("HTTP 429 (free-tier throttle); switching to key #%d of %d"
+                        % (key_i + 1, len(keys)))
+                    time.sleep(5)
+                else:
+                    log("HTTP 429 (free-tier throttle); waiting 20s and retrying")
+                    time.sleep(20)
                 continue
             if e.code in (401, 403, 404):
                 log("endpoint %s rejected the call; asking it what models it has:" % base)
