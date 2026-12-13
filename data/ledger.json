@@ -1,18 +1,78 @@
 {
- "count": 6,
+ "count": 10,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-13-8d38cf",
+   "ledger_id": "mathrubhumi-2026-12-13-8d38cf",
+   "source": "Mathrubhumi",
+   "title": "തിരുവല്ലത്തിൽ ബോട്ട് മറിഞ്ഞു കാണാതായ ഫോട്ടോഗ്രാഫർ പ്രദീപിന്റെ ശവം പൂന്തുറയിൽ കണ്ടെത്തി",
+   "url": "https://www.mathrubhumi.com/news/kerala/pradeep-missing-photographer-body-found-poonthura-coast-thiruvallam-he7rll7w",
+   "keys": [
+    "pradeep",
+    "poonthura",
+    "thiruvananthapuram",
+    "boat",
+    "photographer"
+   ],
+   "published": "2026-12-13T18:07:15+05:30"
+  },
+  {
+   "id": "vijayakarnataka-2026-12-13-551ab5",
+   "ledger_id": "vijayakarnataka-2026-12-13-551ab5",
+   "source": "VijayaKarnataka",
+   "title": "39 വയസ്സിൽ റോഹിത് ശർമ്മയുടെ ലോക റെക്കോർഡ്: ശ്രീലങ്കവിരുദ്ധ ശതക",
+   "url": "https://vijaykarnataka.com/sports/cricket/news/rohit-sharma-sets-world-record-at-age-of-39-creates-history-by-scoring-century-against-sri-lanka/articleshow/136699586.cms",
+   "keys": [
+    "rohitsharma",
+    "srilanka",
+    "shatak",
+    "visakhapatnam",
+    "record"
+   ],
+   "published": "2026-12-13T18:07:15+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-13-b7fa2e",
+   "ledger_id": "mathrubhumi-2026-12-13-b7fa2e",
+   "source": "Mathrubhumi",
+   "title": "സ്പെഷ്യൽ അരി ലഭിക്കാത്ത പക്ഷം റേഷൻ കടകളില്‍ മോഡി ചിത്രമില്ലെന്ന് ഭക്ഷ്യവകുപ്പ്",
+   "url": "https://www.mathrubhumi.com/news/kerala/no-special-rice-no-pm-posters-ration-shops-food-department-vutoffkh",
+   "keys": [
+    "special rice",
+    "ration shops",
+    "food department",
+    "kerala",
+    "narendra modi"
+   ],
+   "published": "2026-12-13T17:56:13+05:30"
+  },
+  {
+   "id": "reportertv-2026-12-13-5a1a92",
+   "ledger_id": "reportertv-2026-12-13-5a1a92",
+   "source": "ReporterTV",
+   "title": "തിരുവല്ലം വിവാഹ ഫോട്ടോഷൂട്ടില്‍ കപ്പല്‍ തകര്‍ന്നു, ഫോട്ടോഗ്രാഫര്‍ പ്രദീപിന്റെ ശരീരം കണ്ടെത്തി",
+   "url": "https://www.reporterlive.com/topnews/kerala/2026/12/13/thiruvallam-boat-accident-photographer-ms-pradeep",
+   "keys": [
+    "thiruvallam",
+    "accident",
+    "photographer",
+    "pradeep",
+    "nedumangad"
+   ],
+   "published": "2026-12-13T17:55:46+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-13-f167ca",
    "ledger_id": "mathrubhumi-2026-12-13-f167ca",
    "source": "Mathrubhumi",
-   "title": "കോലി 56-ാം ഏകദിന സെഞ്ചുറി, ഇന്ത്യ 222/1 സ്കോർ ചെയ്തു",
+   "title": "കോലിക്ക് 56-ാം ഏകദിന സെഞ്ചുറി; ശ്രീലങ്കയ്ക്കെതിരെ ഇന്ത്യ 222/1",
    "url": "https://www.mathrubhumi.com/sports/cricket/india-vs-sri-lanka-live-score-1st-odi-2026-visakhapatnam-ex61pk83",
    "keys": [
     "kohli",
-    "rohit sharma",
-    "india",
-    "sri lanka",
-    "visakhapatnam"
+    "odi-century",
+    "india-sri-lanka",
+    "visakhapatnam-odi",
+    "56th-odi-hundred"
    ],
    "published": "2026-12-13T16:34:55+05:30"
   },
