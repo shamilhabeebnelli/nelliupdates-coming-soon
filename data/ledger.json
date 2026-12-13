@@ -1,20 +1,35 @@
 {
- "count": 10,
+ "count": 11,
  "published": [
   {
-   "id": "mathrubhumi-2026-12-13-8d38cf",
-   "ledger_id": "mathrubhumi-2026-12-13-8d38cf",
-   "source": "Mathrubhumi",
-   "title": "തിരുവല്ലത്തിൽ ബോട്ട് മറിഞ്ഞു കാണാതായ ഫോട്ടോഗ്രാഫർ പ്രദീപിന്റെ ശവം പൂന്തുറയിൽ കണ്ടെത്തി",
-   "url": "https://www.mathrubhumi.com/news/kerala/pradeep-missing-photographer-body-found-poonthura-coast-thiruvallam-he7rll7w",
+   "id": "reportertv-2026-12-13-0ef91e",
+   "ledger_id": "reportertv-2026-12-13-0ef91e",
+   "source": "ReporterTV",
+   "title": "ഗ്രേറ്റർ നോയിഡയിൽ ലുലുവിന്റെ 600 കോടി രൂപയുടെ ഭക്ഷ്യസംസ്കരണ കയറ്റുമതി കേന്ദ്രം പ്രവർത്തനം തുടങ്ങി",
+   "url": "https://www.reporterlive.com/business-news/money-news/2026/12/13/lulu-group-s-greater-noida-project-targets-6000-crore-exports",
    "keys": [
-    "pradeep",
-    "poonthura",
-    "thiruvananthapuram",
-    "boat",
-    "photographer"
+    "lulu",
+    "greater noida",
+    "yusuff ali",
+    "food exports",
+    "600 crore"
    ],
-   "published": "2026-12-13T18:07:15+05:30"
+   "published": "2026-12-13T20:11:55+05:30"
+  },
+  {
+   "id": "reportertv-2026-12-13-c623e8",
+   "ledger_id": "reportertv-2026-12-13-c623e8",
+   "source": "ReporterTV",
+   "title": "ആദ്യത്തെ പൂർണ്ണ തദ്ദേശീയ എകെ-203 റൈഫിൾ 'ഷേർ' രാജ്‌നാഥ് സിംഗിന് കൈമാറി",
+   "url": "https://www.reporterlive.com/business-news/economy-news/2026/12/13/india-first-fully-indigenous-ak203-sher-assault-rifle",
+   "keys": [
+    "ak203",
+    "sher rifle",
+    "rajnath singh",
+    "amethi",
+    "indigenous"
+   ],
+   "published": "2026-12-13T20:11:40+05:30"
   },
   {
    "id": "vijayakarnataka-2026-12-13-551ab5",
