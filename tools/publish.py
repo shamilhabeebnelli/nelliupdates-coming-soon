@@ -177,7 +177,20 @@ def call_model(messages, temperature=0.2, retries=2):
             with urllib.request.urlopen(req, timeout=120) as f:
                 return json.load(f)["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as e:
-            last = "HTTP %s: %s" % (e.code, e.read()[:300].decode("utf8", "ignore"))
+            detail = e.read()[:300].decode("utf8", "ignore")
+            last = "HTTP %s: %s" % (e.code, detail)
+            if e.code in (401, 403, 404):
+                log("endpoint %s rejected the call; asking it what models it has:" % base)
+                try:
+                    rq = urllib.request.Request(base + "/models",
+                                                headers={"Authorization": "Bearer " + key,
+                                                         "Accept": "application/json",
+                                                         "User-Agent": UA})
+                    with urllib.request.urlopen(rq, timeout=30) as f:
+                        ids = [m.get("id") for m in json.load(f).get("data", []) if m.get("id")]
+                    log("  models available here: %s" % ", ".join(ids[:40]))
+                except Exception as e2:
+                    log("  could not list models: %s" % e2)
             payload.pop("response_format", None)
         except Exception as e:
             last = "%s: %s" % (type(e).__name__, str(e)[:200])
