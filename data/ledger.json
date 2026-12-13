@@ -1,6 +1,36 @@
 {
- "count": 11,
+ "count": 13,
  "published": [
+  {
+   "id": "reportertv-2026-12-14-334a9d",
+   "ledger_id": "reportertv-2026-12-14-334a9d",
+   "source": "ReporterTV",
+   "title": "ഡിസംബർ 15 മുതൽ പുതിയ വാഹന ഇൻഷുറൻസ് ചട്ടങ്ങൾ; നാല് വിഭാഗങ്ങളുള്ള ഒറ്റ പോളിസി",
+   "url": "https://www.reporterlive.com/business-news/money-news/2026/12/13/new-motor-insurance-rules-2026-four-layer-policy-irdai",
+   "keys": [
+    "motor insurance",
+    "irdai",
+    "december 15",
+    "vehicle policy",
+    "third party"
+   ],
+   "published": "2026-12-14T00:58:06+05:30"
+  },
+  {
+   "id": "reportertv-2026-12-14-e91813",
+   "ledger_id": "reportertv-2026-12-14-e91813",
+   "source": "ReporterTV",
+   "title": "അസൻസോളിൽ ഭൂഗർഭ കൽക്കരി ഖനിയിൽ സ്ഫോടനം; 50 മുതൽ 70 വരെ തൊഴിലാളികൾ ഉള്ളിൽ കുടുങ്ങിയതായി ആശങ്ക",
+   "url": "https://www.reporterlive.com/topnews/national/2026/12/13/west-bengal-asansol-coal-mine-blast-workers-feared-trapped",
+   "keys": [
+    "asansol",
+    "coal mine",
+    "chinakuri",
+    "west bengal",
+    "methane"
+   ],
+   "published": "2026-12-14T00:57:56+05:30"
+  },
   {
    "id": "reportertv-2026-12-13-0ef91e",
    "ledger_id": "reportertv-2026-12-13-0ef91e",
