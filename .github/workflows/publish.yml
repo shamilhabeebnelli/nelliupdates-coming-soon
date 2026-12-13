@@ -94,6 +94,9 @@ jobs:
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
           MODEL_NAME: ${{ inputs.model || 'gemini-4-hydrogen' }}
+          # Picking a story is classification, not writing: the cheap model does it
+          # and saves the writer's daily allowance for the briefs themselves.
+          PICK_MODEL: gemini-3.5-flash-lite
           FORCE_STORY_URL: ${{ inputs.story_url }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
         run: python tools/publish.py
