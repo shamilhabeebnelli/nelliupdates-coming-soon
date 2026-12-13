@@ -25,6 +25,7 @@ from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
+_pace = [0.0]  # last model call, for spacing requests
 UA = "NelliUpdatesBot/1.0 (+https://nelliupdates.denelli.in)"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 PAGE = 20                 # cards kept on index.html
@@ -180,7 +181,14 @@ def call_model(messages, temperature=0.2, retries=2):
                "response_format": {"type": "json_object"}}
     last = None
     # Extra attempts because a 429 consumes one without being a real failure.
-    for attempt in range(retries + 1 + 4):
+    for attempt in range(retries + 1 + 6):
+        # Space calls out: the free tier throttles per minute, so a batch that
+        # fires its calls back to back spends its time in 429 waits anyway.
+        gap = float(os.environ.get("MODEL_MIN_GAP") or 13)
+        wait = _pace[0] + gap - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _pace[0] = time.time()
         # Groq sits behind Cloudflare, which answers python-urllib's default
         # User-Agent with HTTP 403 error 1010. Identify the bot explicitly.
         req = urllib.request.Request(base + "/chat/completions", data=json.dumps(payload).encode(),
@@ -204,8 +212,8 @@ def call_model(messages, temperature=0.2, retries=2):
                         % (key_i + 1, len(keys)))
                     time.sleep(5)
                 else:
-                    log("HTTP 429 (free-tier throttle); waiting 20s and retrying")
-                    time.sleep(20)
+                    log("HTTP 429 (free-tier throttle); waiting 60s and retrying")
+                    time.sleep(60)
                 continue
             if e.code in (401, 403, 404):
                 log("endpoint %s rejected the call; asking it what models it has:" % base)
