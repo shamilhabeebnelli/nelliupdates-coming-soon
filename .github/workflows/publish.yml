@@ -103,6 +103,11 @@ jobs:
           # allowance (Gemini RPD resets at midnight Pacific = 13:30 IST), so
           # the chain starts on Groq. Delete this line when Hydrogen is back.
           WRITER: groq
+          # Groq's free tier is 8,000 tokens per minute and a brief is about
+          # 7,000, so calls are spaced a minute apart; and 200,000 tokens a day
+          # allows roughly nine batches, hence a batch every two hours.
+          MODEL_MIN_GAP: "60"
+          LOOP_EVERY_MIN: "120"
           ALL_HOURS: "1"
           PER_RUN: "2"
           FORCE_STORY_URL: ${{ inputs.story_url }}
