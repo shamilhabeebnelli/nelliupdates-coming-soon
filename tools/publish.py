@@ -158,9 +158,14 @@ def call_model(messages, temperature=0.2, retries=2):
             return "{}"
         return seq[i] if isinstance(seq[i], str) else json.dumps(seq[i], ensure_ascii=False)
     base = (os.environ.get("MODEL_BASE_URL") or "https://api.groq.com/openai/v1").rstrip("/")
-    key = os.environ.get("MODEL_API_KEY")
+    # Each provider keeps its own key in Actions secrets; pick by endpoint.
+    if "googleapis.com" in base:
+        key = os.environ.get("GEMINI_API_KEY") or os.environ.get("MODEL_API_KEY")
+    else:
+        key = os.environ.get("MODEL_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not key:
-        raise SystemExit("MODEL_API_KEY is not set: add it in Settings -> Secrets and variables -> Actions")
+        raise SystemExit("no model key: set MODEL_API_KEY (Groq) or GEMINI_API_KEY (Google) in "
+                         "Settings -> Secrets and variables -> Actions")
     model = os.environ.get("MODEL_NAME") or "llama-3.3-70b-versatile"
     payload = {"model": model, "messages": messages, "temperature": temperature,
                "response_format": {"type": "json_object"}}
