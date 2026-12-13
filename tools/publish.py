@@ -528,8 +528,9 @@ def main():
         msg = "Publish %d briefs: %s" % (len(new_cards),
                                          ", ".join(c["credit"]["name"] for c in new_cards)[:80])
     git("commit", "-m", msg)
+    who = git("log", "-1", "--format=%an <%ae>").strip()
     git("push")
-    log("pushed: %s" % msg)
+    log("pushed as %s: %s" % (who, msg))
     return 0
 
 
