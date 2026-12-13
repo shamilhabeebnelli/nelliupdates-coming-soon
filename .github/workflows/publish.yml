@@ -19,6 +19,14 @@ on:
         description: "Build only, do not commit or push"
         type: boolean
         default: true
+      story_url:
+        description: "Optional: pin one article URL instead of letting the model choose"
+        required: false
+        type: string
+      model:
+        description: "Optional: override the model name for this run only"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -43,7 +51,8 @@ jobs:
         env:
           MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
           MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL }}
-          MODEL_NAME: ${{ vars.MODEL_NAME }}
+          MODEL_NAME: ${{ inputs.model || vars.MODEL_NAME }}
+          FORCE_STORY_URL: ${{ inputs.story_url }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
         run: python tools/publish.py
 
