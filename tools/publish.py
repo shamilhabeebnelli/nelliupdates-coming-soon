@@ -367,6 +367,36 @@ def clean_article(text, limit=6000):
 
 GROQ_BASE = "https://api.groq.com/openai/v1"
 
+# Latin words that are fine inside Malayalam copy: names, brands, units and
+# the acronyms a reader expects. Anything else in Latin script means the writer
+# drifted into English, which reads as careless on a Malayalam page.
+LATIN_OK = set("""
+ai api app apps covid dna gdp gst hiv ias ips iit iim isro kseb ksebl
+kfc led mla mlc mp ms nia nrc omss psc rbi rr sc t20
+uber who wifi youtube whatsapp instagram facebook twitter
+kerala kochi kozhikode thiruvananthapuram malappuram kannur kollam palakkad
+thrissur alappuzha pathanamthitta idukki wayanad kasaragod ernakulam
+india indian karnataka tamil nadu telangana maharashtra delhi mumbai chennai
+bengaluru bangalore hyderabad pune goa kashmir pakistan sri lanka nepal china
+usa uk uae saudi qatar oman kuwait bahrain russia ukraine israel iran
+bjp congress cpi cpm iu ml nda uda ldf ncp dmk aiadmk
+iphone android ios windows google apple microsoft amazon meta tesla openai
+gemini chatgpt groq nvidia intel samsung xiaomi realme oppo vivo oneplus
+cricket ipl odi fifa olympics
+""".split())
+
+def latin_leak(brief):
+    """Latin-script words that should have been written in Malayalam."""
+    text = " ".join([brief.get("title", ""), brief.get("standfirst", "")]
+                    + list(brief.get("story") or []))
+    out = []
+    for w in re.findall(r"[A-Za-z][A-Za-z'\-]{1,}", text):
+        lw = w.lower().strip("'-")
+        if lw in LATIN_OK or len(lw) <= 2:
+            continue
+        out.append(w)
+    return out
+
 def writers():
     """The writer models in the order we try them.
 
@@ -451,7 +481,7 @@ def main():
         listing = "\n".join("%d. [%s] %s :: %s" % (i, c["source"], c["title"], c["summary"][:150])
                              for i, c in enumerate(cands))
         recent = "\n".join("- %s" % t for t in published_titles[:80])
-        pick_raw = call_model(model=os.environ.get("PICK_MODEL") or None, messages=[
+        pick_messages = [
             {"role": "system", "content":
              "You choose stories for a Malayalam news site. Reply with JSON only: "
              '{"picks": [{"index": <int>, "cat": "kerala|india|world|business|sports|tech"}, ...], '
@@ -464,7 +494,24 @@ def main():
              "Two picks on the same event are forbidden. Fewer than %d is fine if nothing else clears the "
              'bar; an empty list is fine too. Filler is never acceptable.' % (per_run, per_run)},
             {"role": "user", "content": "Candidates:\n" + listing + "\n\nAlready published:\n" + recent},
-        ])
+        ]
+        pick_raw = None
+        pick_models = []
+        if os.environ.get("PICK_MODEL"):
+            pick_models.append(os.environ["PICK_MODEL"])
+        for w in writers():
+            if w["model"] not in pick_models:
+                pick_models.append(w["model"])
+        for m in pick_models:
+            try:
+                pick_raw = call_model(model=m, messages=pick_messages)
+                log("picker used %s" % m)
+                break
+            except SystemExit as e:
+                log("picker %s unavailable (%s); trying the next one" % (m, str(e)[:90]))
+        if pick_raw is None:
+            log("no picker could answer; nothing published this slot")
+            return 0
         data = extract_json(pick_raw) or {}
         seen_idx = set()
         for p in (data.get("picks") or [])[:per_run]:
@@ -524,6 +571,9 @@ def main():
         dup = copied_phrase(article, story)
         if dup:
             return "copied phrase: %s" % dup
+        leak = latin_leak(b)
+        if leak:
+            return "English left in the Malayalam text: %s" % ", ".join(leak[:6])
         return None
 
     new_cards = []
