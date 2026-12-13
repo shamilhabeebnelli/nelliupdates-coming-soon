@@ -19,7 +19,7 @@ Environment
   STUB=1          offline self-test, canned model answers from STUB_SEQ
 """
 
-import json, os, re, sys, html, subprocess, datetime, hashlib, urllib.request, urllib.error
+import json, os, re, sys, time, html, subprocess, datetime, hashlib, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 
@@ -159,13 +159,19 @@ def call_model(messages, temperature=0.2, retries=2):
         return seq[i] if isinstance(seq[i], str) else json.dumps(seq[i], ensure_ascii=False)
     base = (os.environ.get("MODEL_BASE_URL") or "https://api.groq.com/openai/v1").rstrip("/")
     # Each provider keeps its own key in Actions secrets; pick by endpoint.
+    # Several keys can be listed so a free-tier throttle (HTTP 429) moves to
+    # the next one instead of failing the batch.
     if "googleapis.com" in base:
-        key = os.environ.get("GEMINI_API_KEY") or os.environ.get("MODEL_API_KEY")
+        key_names = ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "MODEL_API_KEY"]
     else:
-        key = os.environ.get("MODEL_API_KEY") or os.environ.get("GEMINI_API_KEY")
-    if not key:
+        key_names = ["MODEL_API_KEY", "MODEL_API_KEY_2", "MODEL_API_KEY_3", "GEMINI_API_KEY"]
+    keys = [os.environ.get(n) for n in key_names]
+    keys = [k for k in keys if k]
+    if not keys:
         raise SystemExit("no model key: set MODEL_API_KEY (Groq) or GEMINI_API_KEY (Google) in "
                          "Settings -> Secrets and variables -> Actions")
+    key_i = 0
+    key = keys[0]
     model = os.environ.get("MODEL_NAME") or "llama-3.3-70b-versatile"
     payload = {"model": model, "messages": messages, "temperature": temperature,
                "response_format": {"type": "json_object"}}
@@ -184,6 +190,13 @@ def call_model(messages, temperature=0.2, retries=2):
         except urllib.error.HTTPError as e:
             detail = e.read()[:300].decode("utf8", "ignore")
             last = "HTTP %s: %s" % (e.code, detail)
+            if e.code == 429 and len(keys) > 1:
+                key_i = (key_i + 1) % len(keys)
+                key = keys[key_i]
+                log("HTTP 429 from the endpoint; switching to key #%d of %d and retrying"
+                    % (key_i + 1, len(keys)))
+                time.sleep(5)
+                continue
             if e.code in (401, 403, 404):
                 log("endpoint %s rejected the call; asking it what models it has:" % base)
                 try:
@@ -534,5 +547,57 @@ def main():
     return 0
 
 
+def loop():
+    """Publish on a cadence for a few hours inside one job.
+
+    LOOP_MINUTES caps this job's lifetime, so the job ends well before
+    GitHub's six-hour limit. LOOP_EVERY_MIN is the gap between batches.
+    One bad batch is logged and the loop carries on; it gives up only after
+    six failures in a row.
+    """
+    now = datetime.datetime.now(IST)
+    end = now.replace(hour=22, minute=0, second=0, microsecond=0)
+    budget = int(os.environ.get("LOOP_MINUTES") or 0)
+    if budget:
+        end = min(end, now + datetime.timedelta(minutes=budget))
+    end = min(end, now + datetime.timedelta(minutes=320))
+    every = max(1, int(os.environ.get("LOOP_EVERY_MIN") or 15))
+    if now >= end:
+        log("loop: window already closed (%s IST); nothing to do" % end.strftime("%H:%M"))
+        return 0
+    log("loop: a batch every %d min until %s IST" % (every, end.strftime("%H:%M")))
+    failures = 0
+    batches = 0
+    while datetime.datetime.now(IST) < end:
+        started = datetime.datetime.now(IST)
+        try:
+            rc = main()
+            failures = 0
+            batches += 1
+            if rc:
+                log("loop: batch exited %d; carrying on" % rc)
+        except SystemExit as e:
+            failures += 1
+            log("loop: batch aborted (%s); failures in a row: %d" % (e, failures))
+        except Exception as e:
+            failures += 1
+            log("loop: batch crashed (%s: %s); failures in a row: %d"
+                % (type(e).__name__, str(e)[:200], failures))
+        if failures >= 6:
+            log("loop: six failures in a row; stopping this job")
+            summary("Loop stopped after six failed batches in a row.")
+            return 1
+        nxt = started + datetime.timedelta(minutes=every)
+        if nxt >= end:
+            break
+        wait = (nxt - datetime.datetime.now(IST)).total_seconds()
+        if wait > 0:
+            log("loop: next batch at %s IST" % nxt.strftime("%H:%M"))
+            time.sleep(wait)
+    log("loop: finished, %d batch(es) ran" % batches)
+    return 0
+
 if __name__ == "__main__":
+    if os.environ.get("LOOP") == "1":
+        sys.exit(loop())
     sys.exit(main())
