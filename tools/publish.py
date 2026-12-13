@@ -150,7 +150,7 @@ def similar(a, b):
     return len(ta & tb) / min(len(ta), len(tb))
 
 
-def call_model(messages, temperature=0.2, retries=2):
+def call_model(messages, temperature=0.2, retries=2, model=None):
     if os.environ.get("STUB") == "1":
         seq = json.loads(os.environ.get("STUB_SEQ", "[]"))
         i = call_model.n
@@ -176,7 +176,7 @@ def call_model(messages, temperature=0.2, retries=2):
                          "Settings -> Secrets and variables -> Actions")
     key_i = 0
     key = keys[0]
-    model = os.environ.get("MODEL_NAME") or "llama-3.3-70b-versatile"
+    model = model or os.environ.get("MODEL_NAME") or "llama-3.3-70b-versatile"
     payload = {"model": model, "messages": messages, "temperature": temperature,
                "response_format": {"type": "json_object"}}
     last = None
@@ -339,6 +339,32 @@ def build(cards):
 
 # ------------------------------------------------------------------- the run
 
+def clean_article(text, limit=6000):
+    """Keep the prose of a fetched page and drop the chrome around it.
+
+    News pages arrive with menus, cookie notices, related-headline lists and
+    footer links glued to the story. Handing that to the writer is what makes
+    a model either refuse the article or quote a stray headline, so keep the
+    lines that read like sentences and drop the rest.
+    """
+    keep = []
+    for raw in text.splitlines():
+        line = " ".join(raw.split())
+        if len(line) < 40:
+            continue
+        words = line.split()
+        if len(words) < 8:
+            continue
+        # menus and link farms: lots of separators, few sentence marks
+        marks = sum(line.count(ch) for ch in ".!?।")
+        if marks == 0 and len(words) > 25:
+            continue
+        keep.append(line)
+    body = "\n".join(keep)
+    if len(body) < 400:
+        body = " ".join(text.split())
+    return body[:limit]
+
 def main():
     now = datetime.datetime.now(IST)
     if os.environ.get("FORCE") != "1" and not (8 <= now.hour < 22):
@@ -395,7 +421,7 @@ def main():
         listing = "\n".join("%d. [%s] %s :: %s" % (i, c["source"], c["title"], c["summary"][:150])
                              for i, c in enumerate(cands))
         recent = "\n".join("- %s" % t for t in published_titles[:80])
-        pick_raw = call_model([
+        pick_raw = call_model(model=os.environ.get("PICK_MODEL") or None, messages=[
             {"role": "system", "content":
              "You choose stories for a Malayalam news site. Reply with JSON only: "
              '{"picks": [{"index": <int>, "cat": "kerala|india|world|business|sports|tech"}, ...], '
@@ -480,7 +506,7 @@ def main():
         if len(article) < 400:
             log("  article too short to verify: %s" % cand["title"][:70])
             continue
-        article = article[:9000]
+        article = clean_article(article)
 
         def ask(extra="", _a=article, _c=cand):
             return extract_json(call_model([
