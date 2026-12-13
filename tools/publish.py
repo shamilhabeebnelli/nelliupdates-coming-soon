@@ -349,51 +349,62 @@ def main():
         summary("No fresh candidate cleared the dedupe window. Nothing published.")
         return 0
 
+    per_run = max(1, int(os.environ.get("PER_RUN", "5")))
     forced = (os.environ.get("FORCE_STORY_URL") or "").strip()
-    chosen = None
+    picks = []
     if forced:
         match = [c for c in cands if c["link"].rstrip("/") == forced.rstrip("/")]
         if not match:
             log("FORCE_STORY_URL is not among this run's candidates")
             summary("Forced story not in the candidate window. Nothing published.")
             return 1
-        chosen = match[0]
-        log("forced story: [%s] %s" % (chosen["source"], chosen["title"]))
+        picks.append((match[0], None))
+        log("forced story: [%s] %s" % (match[0]["source"], match[0]["title"]))
+    else:
+        listing = "\n".join("%d. [%s] %s :: %s" % (i, c["source"], c["title"], c["summary"][:150])
+                             for i, c in enumerate(cands))
+        recent = "\n".join("- %s" % t for t in published_titles[:80])
+        pick_raw = call_model([
+            {"role": "system", "content":
+             "You choose stories for a Malayalam news site. Reply with JSON only: "
+             '{"picks": [{"index": <int>, "cat": "kerala|india|world|business|sports|tech"}, ...], '
+             '"reason": "<short>"}. '
+             "Choose up to %d stories that are genuinely different events. Prefer one per category, and "
+             "prefer kerala when a Kerala story is present. Every pick must be hard news with checkable "
+             "facts: an event, decision, order, appointment, accident, policy, result or official figure. "
+             "Reject opinion, explainers, listicles, live blogs, score flashes, celebrity gossip, "
+             "horoscopes, and anything that repeats an already published event, even from another outlet. "
+             "Two picks on the same event are forbidden. Fewer than %d is fine if nothing else clears the "
+             'bar; an empty list is fine too. Filler is never acceptable.' % (per_run, per_run)},
+            {"role": "user", "content": "Candidates:\n" + listing + "\n\nAlready published:\n" + recent},
+        ])
+        data = extract_json(pick_raw) or {}
+        seen_idx = set()
+        for p in (data.get("picks") or [])[:per_run]:
+            idx = p.get("index")
+            if not isinstance(idx, int) or not (0 <= idx < len(cands)) or idx in seen_idx:
+                continue
+            cat = p.get("cat") if p.get("cat") in CATS else None
+            seen_idx.add(idx)
+            picks.append((cands[idx], cat))
+        log("picker returned %d picks: %s" % (len(picks), data.get("reason", "")))
+    if not picks:
+        log("nothing cleared the bar this slot")
+        summary("Slot skipped: nothing cleared the bar.")
+        return 0
 
-    listing = "\n".join("%d. [%s] %s :: %s" % (i, c["source"], c["title"], c["summary"][:160])
-                         for i, c in enumerate(cands))
-    recent = "\n".join("- %s" % t for t in published_titles[:80])
-    pick = {} if chosen else (extract_json(call_model([
-        {"role": "system", "content":
-         "You choose ONE story for a Malayalam news site. Reply with JSON only: "
-         '{"pick": <index or null>, "reason": "<short>"}. '
-         "Pick hard news with checkable facts: an event, decision, order, appointment, accident, policy, "
-         "result or official figure. Reject opinion, explainers, listicles, live blogs, celebrity gossip, "
-         "horoscopes, and anything whose facts cannot be stated plainly. Reject anything that repeats an "
-         'event already published, even from another outlet. Reply {"pick": null} if nothing is good '
-         "enough: an empty slot is fine, filler is not."},
-        {"role": "user", "content": "Candidates:\n" + listing + "\n\nAlready published:\n" + recent},
-    ])) or {})
-    if chosen is None:
-        idx = pick.get("pick")
-        if not isinstance(idx, int) or idx < 0 or idx >= len(cands):
-            log("model declined this slot: %s" % pick.get("reason", "no reason given"))
-            summary("Slot skipped: %s" % pick.get("reason", "nothing cleared the bar"))
-            return 0
-        chosen = cands[idx]
-        log("chosen: [%s] %s" % (chosen["source"], chosen["title"]))
-
-    try:
-        article = strip_tags(http_get(chosen["link"], timeout=25).decode("utf8", "ignore"))
-    except Exception as e:
-        log("article fetch failed: %s" % e)
-        summary("Chosen story could not be read (%s). Nothing published." % type(e).__name__)
-        return 1
-    if len(article) < 400:
-        log("article too short to verify (%d chars)" % len(article))
-        summary("Chosen article gave too little text to verify. Nothing published.")
-        return 1
-    article = article[:9000]
+    kept = []
+    used_cats = set()
+    for cand, cat in picks:
+        if any(similar(cand["title"], k["title"]) >= 0.45 for k, _ in kept):
+            log("  dropped as a repeat within the run: %s" % cand["title"][:70])
+            continue
+        if cat and cat in used_cats:
+            log("  dropped, category %s already taken this run: %s" % (cat, cand["title"][:60]))
+            continue
+        kept.append((cand, cat))
+        if cat:
+            used_cats.add(cat)
 
     rules = (
         "Write a short news brief in Malayalam for a Malayalam-language site.\n"
@@ -409,14 +420,7 @@ def main():
         'If the article does not hold enough verifiable fact for a brief, reply {"skip": "<why>"}.'
     )
 
-    def ask(extra=""):
-        return extract_json(call_model([
-            {"role": "system", "content": rules},
-            {"role": "user", "content": "Source: %s\nHeadline: %s\n\nArticle text:\n%s%s"
-                                        % (chosen["source"], chosen["title"], article, extra)},
-        ], temperature=0.3)) or {}
-
-    def problem(b):
+    def problem(b, article):
         if not b or "skip" in b:
             return "no brief"
         if b.get("cat") not in CATS:
@@ -435,44 +439,71 @@ def main():
             return "copied phrase: %s" % dup
         return None
 
-    brief = ask()
-    if brief.get("skip"):
-        log("writer skipped: %s" % brief["skip"])
-        summary("Slot skipped at the writing stage: %s" % brief["skip"])
-        return 0
-    why = problem(brief)
-    if why:
-        log("brief rejected (%s), retrying once" % why)
-        brief = ask("\n\nYour previous answer was rejected: %s. Fix that and reply with JSON only." % why)
-        why = problem(brief)
-        if why:
-            log("brief rejected again (%s); nothing published" % why)
-            summary("Slot skipped: the draft failed validation (%s)." % why)
-            return 0
+    new_cards = []
+    for cand, wanted in kept:
+        try:
+            article = strip_tags(http_get(cand["link"], timeout=25).decode("utf8", "ignore"))
+        except Exception as e:
+            log("  article fetch failed for %s: %s" % (cand["source"], e))
+            continue
+        if len(article) < 400:
+            log("  article too short to verify: %s" % cand["title"][:70])
+            continue
+        article = article[:9000]
 
-    day = now.date().isoformat()
-    slug = re.sub(r"[^a-z0-9]+", "-", chosen["source"].lower()).strip("-")
-    cid = "%s-%s-%s" % (slug, day, hashlib.sha1(chosen["link"].encode()).hexdigest()[:6])
-    card = {
-        "id": cid, "ledger_id": cid, "source": chosen["source"],
-        "cat": brief["cat"], "chip": CATS[brief["cat"]],
-        "title": brief["title"].strip(), "standfirst": brief["standfirst"].strip(),
-        "date": ml_date(now), "meta": MEDIA_META,
-        "story": [p.strip() for p in brief["story"]],
-        "credit": {"label": CREDIT_LABEL, "name": chosen["source"], "url": chosen["link"]},
-        "published": now.isoformat(timespec="seconds"),
-        "keys": [k.lower().strip() for k in brief["keys"]][:6],
-    }
-    cards.insert(0, card)
+        def ask(extra="", _a=article, _c=cand):
+            return extract_json(call_model([
+                {"role": "system", "content": rules},
+                {"role": "user", "content": "Source: %s\nHeadline: %s\n\nArticle text:\n%s%s"
+                                            % (_c["source"], _c["title"], _a, extra)},
+            ], temperature=0.3)) or {}
+
+        brief = ask()
+        if brief.get("skip"):
+            log("  writer skipped %s: %s" % (cand["source"], brief["skip"]))
+            continue
+        why = problem(brief, article)
+        if why:
+            log("  brief rejected for %s (%s), retrying once" % (cand["source"], why))
+            brief = ask("\n\nYour previous answer was rejected: %s. Fix that and reply with JSON only." % why)
+            why = problem(brief, article)
+            if why:
+                log("  brief rejected again for %s (%s); dropped" % (cand["source"], why))
+                continue
+        day = now.date().isoformat()
+        slug = re.sub(r"[^a-z0-9]+", "-", cand["source"].lower()).strip("-")
+        cid = "%s-%s-%s" % (slug, day, hashlib.sha1(cand["link"].encode()).hexdigest()[:6])
+        card = {
+            "id": cid, "ledger_id": cid, "source": cand["source"],
+            "cat": brief["cat"], "chip": CATS[brief["cat"]],
+            "title": brief["title"].strip(), "standfirst": brief["standfirst"].strip(),
+            "date": ml_date(now), "meta": MEDIA_META,
+            "story": [p.strip() for p in brief["story"]],
+            "credit": {"label": CREDIT_LABEL, "name": cand["source"], "url": cand["link"]},
+            "published": now.isoformat(timespec="seconds"),
+            "keys": [k.lower().strip() for k in brief["keys"]][:6],
+        }
+        new_cards.append(card)
+        log("  drafted: [%s] %s" % (card["cat"], card["title"][:80]))
+
+    if not new_cards:
+        log("no draft survived validation; nothing published")
+        summary("Slot skipped: no draft survived validation.")
+        return 0
+
+    new_cards.sort(key=lambda c: c["published"], reverse=True)
+    for c in reversed(new_cards):
+        cards.insert(0, c)
     json.dump(cards, open(cards_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     n, pages = build(cards)
-    log("built index.html (%d cards on the page, %d archive pages)" % (n, len(pages)))
-    summary("Published: %s (%s)\n\n%s" % (card["title"], card["source"], card["credit"]["url"]))
+    log("published %d brief(s); index now has %d cards, %d archive pages" % (len(new_cards), n, len(pages)))
+    summary("Published %d brief(s):\n\n%s" % (len(new_cards),
+            "\n".join("- %s (%s)" % (c["title"], c["credit"]["name"]) for c in new_cards)))
 
     if os.environ.get("DRY_RUN") == "1":
         log("dry run: not committing")
-        log("card the run would have published:")
-        log(json.dumps(card, ensure_ascii=False, indent=1))
+        log("cards the run would have published:")
+        log(json.dumps(new_cards, ensure_ascii=False, indent=1))
         return 0
 
     def git(*args):
@@ -488,7 +519,11 @@ def main():
     if not git("status", "--porcelain").strip():
         log("nothing changed on disk; no commit")
         return 0
-    msg = "Publish brief: %s (%s)" % (card["title"][:70], chosen["source"])
+    if len(new_cards) == 1:
+        msg = "Publish brief: %s (%s)" % (new_cards[0]["title"][:70], new_cards[0]["credit"]["name"])
+    else:
+        msg = "Publish %d briefs: %s" % (len(new_cards),
+                                         ", ".join(c["credit"]["name"] for c in new_cards)[:80])
     git("commit", "-m", msg)
     git("push")
     log("pushed: %s" % msg)
