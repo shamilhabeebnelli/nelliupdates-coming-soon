@@ -470,6 +470,9 @@ def main():
             if why:
                 log("  brief rejected again for %s (%s); dropped" % (cand["source"], why))
                 continue
+        # the picker's category is a deliberate quota decision: keep it
+        if wanted and wanted in CATS:
+            brief["cat"] = wanted
         day = now.date().isoformat()
         slug = re.sub(r"[^a-z0-9]+", "-", cand["source"].lower()).strip("-")
         cid = "%s-%s-%s" % (slug, day, hashlib.sha1(cand["link"].encode()).hexdigest()[:6])
