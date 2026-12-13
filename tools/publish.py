@@ -166,9 +166,13 @@ def call_model(messages, temperature=0.2, retries=2):
                "response_format": {"type": "json_object"}}
     last = None
     for attempt in range(retries + 1):
+        # Groq sits behind Cloudflare, which answers python-urllib's default
+        # User-Agent with HTTP 403 error 1010. Identify the bot explicitly.
         req = urllib.request.Request(base + "/chat/completions", data=json.dumps(payload).encode(),
                                      headers={"Authorization": "Bearer " + key,
-                                              "Content-Type": "application/json"})
+                                              "Content-Type": "application/json",
+                                              "Accept": "application/json",
+                                              "User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=120) as f:
                 return json.load(f)["choices"][0]["message"]["content"]
