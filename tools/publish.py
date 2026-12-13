@@ -150,7 +150,7 @@ def similar(a, b):
     return len(ta & tb) / min(len(ta), len(tb))
 
 
-def call_model(messages, temperature=0.2, retries=2, model=None):
+def call_model(messages, temperature=0.2, retries=2, model=None, base_url=None, api_key=None):
     if os.environ.get("STUB") == "1":
         seq = json.loads(os.environ.get("STUB_SEQ", "[]"))
         i = call_model.n
@@ -158,7 +158,7 @@ def call_model(messages, temperature=0.2, retries=2, model=None):
         if i >= len(seq):
             return "{}"
         return seq[i] if isinstance(seq[i], str) else json.dumps(seq[i], ensure_ascii=False)
-    base = (os.environ.get("MODEL_BASE_URL") or "https://api.groq.com/openai/v1").rstrip("/")
+    base = (base_url or os.environ.get("MODEL_BASE_URL") or "https://api.groq.com/openai/v1").rstrip("/")
     # Each provider keeps its own key in Actions secrets; pick by endpoint.
     # Several keys can be listed so a free-tier throttle (HTTP 429) moves to
     # the next one instead of failing the batch.
@@ -169,7 +169,7 @@ def call_model(messages, temperature=0.2, retries=2, model=None):
         key_names = ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"]
     else:
         key_names = ["MODEL_API_KEY", "MODEL_API_KEY_2", "MODEL_API_KEY_3"]
-    keys = [os.environ.get(n) for n in key_names]
+    keys = [api_key] if api_key else [os.environ.get(n) for n in key_names]
     keys = [k for k in keys if k]
     if not keys:
         raise SystemExit("no model key: set MODEL_API_KEY (Groq) or GEMINI_API_KEY (Google) in "
@@ -365,9 +365,39 @@ def clean_article(text, limit=6000):
         body = " ".join(text.split())
     return body[:limit]
 
+GROQ_BASE = "https://api.groq.com/openai/v1"
+
+def writers():
+    """The writer models in the order we try them.
+
+    Hydrogen is the standard, so it writes first. Groq only writes when the
+    Hydrogen allowance is gone, and every card records which model wrote it so
+    a weak card can be traced to its writer instead of guessed at.
+    """
+    chain = []
+    if os.environ.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY_2"):
+        chain.append({
+            "name": "gemini:" + (os.environ.get("MODEL_NAME") or "gemini-4-hydrogen"),
+            "base": (os.environ.get("MODEL_BASE_URL")
+                     or "https://generativelanguage.googleapis.com/v1beta/openai/"),
+            "model": os.environ.get("MODEL_NAME") or "gemini-4-hydrogen",
+            "key": None,
+        })
+    if os.environ.get("MODEL_API_KEY"):
+        chain.append({
+            "name": "groq:" + (os.environ.get("GROQ_MODEL") or "openai/gpt-oss-120b"),
+            "base": GROQ_BASE,
+            "model": os.environ.get("GROQ_MODEL") or "openai/gpt-oss-120b",
+            "key": os.environ.get("MODEL_API_KEY"),
+        })
+    if os.environ.get("WRITER") == "groq":
+        chain.reverse()
+    return chain
+
 def main():
     now = datetime.datetime.now(IST)
-    if os.environ.get("FORCE") != "1" and not (8 <= now.hour < 22):
+    if (os.environ.get("FORCE") != "1" and os.environ.get("ALL_HOURS") != "1"
+            and not (8 <= now.hour < 22)):
         log("outside the 08:00-22:00 IST window (%02d:%02d)" % (now.hour, now.minute))
         return 0
 
@@ -508,13 +538,25 @@ def main():
             continue
         article = clean_article(article)
 
-        def ask(extra="", _a=article, _c=cand):
-            return extract_json(call_model([
-                {"role": "system", "content": rules},
-                {"role": "user", "content": "Source: %s\nHeadline: %s\n\nArticle text:\n%s%s"
-                                            % (_c["source"], _c["title"], _a, extra)},
-            ], temperature=0.3)) or {}
+        def ask(extra="", _a=article, _c=cand, _chain=None):
+            chain = _chain if _chain is not None else writers()
+            last_err = None
+            for w in chain:
+                try:
+                    out = extract_json(call_model([
+                        {"role": "system", "content": rules},
+                        {"role": "user", "content": "Source: %s\nHeadline: %s\n\nArticle text:\n%s%s"
+                                                    % (_c["source"], _c["title"], _a, extra)},
+                    ], temperature=0.3, model=w["model"], base_url=w["base"], api_key=w["key"]))
+                    ask.used = w
+                    return out or {}
+                except SystemExit as e:
+                    last_err = e
+                    log("  writer %s unavailable (%s); trying the next one" % (w["name"], str(e)[:90]))
+                    continue
+            raise SystemExit("no writer could answer: %s" % last_err)
 
+        ask.used = None
         brief = ask()
         if brief.get("skip"):
             log("  writer skipped %s: %s" % (cand["source"], brief["skip"]))
@@ -522,7 +564,8 @@ def main():
         why = problem(brief, article)
         if why:
             log("  brief rejected for %s (%s), retrying once" % (cand["source"], why))
-            brief = ask("\n\nYour previous answer was rejected: %s. Fix that and reply with JSON only." % why)
+            brief = ask("\n\nYour previous answer was rejected: %s. Fix that and reply with JSON only."
+                        % why, _chain=[ask.used] if ask.used else None)
             why = problem(brief, article)
             if why:
                 log("  brief rejected again for %s (%s); dropped" % (cand["source"], why))
@@ -542,9 +585,10 @@ def main():
             "credit": {"label": CREDIT_LABEL, "name": cand["source"], "url": cand["link"]},
             "published": now.isoformat(timespec="seconds"),
             "keys": [k.lower().strip() for k in brief["keys"]][:6],
+            "writer": (ask.used or {}).get("name", ""),
         }
         new_cards.append(card)
-        log("  drafted: [%s] %s" % (card["cat"], card["title"][:80]))
+        log("  drafted by %s: [%s] %s" % (card.get("writer") or "?", card["cat"], card["title"][:80]))
 
     if not new_cards:
         log("no draft survived validation; nothing published")
