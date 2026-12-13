@@ -344,10 +344,21 @@ def main():
         summary("No fresh candidate cleared the dedupe window. Nothing published.")
         return 0
 
+    forced = (os.environ.get("FORCE_STORY_URL") or "").strip()
+    chosen = None
+    if forced:
+        match = [c for c in cands if c["link"].rstrip("/") == forced.rstrip("/")]
+        if not match:
+            log("FORCE_STORY_URL is not among this run's candidates")
+            summary("Forced story not in the candidate window. Nothing published.")
+            return 1
+        chosen = match[0]
+        log("forced story: [%s] %s" % (chosen["source"], chosen["title"]))
+
     listing = "\n".join("%d. [%s] %s :: %s" % (i, c["source"], c["title"], c["summary"][:160])
                          for i, c in enumerate(cands))
     recent = "\n".join("- %s" % t for t in published_titles[:80])
-    pick = extract_json(call_model([
+    pick = {} if chosen else (extract_json(call_model([
         {"role": "system", "content":
          "You choose ONE story for a Malayalam news site. Reply with JSON only: "
          '{"pick": <index or null>, "reason": "<short>"}. '
@@ -357,14 +368,15 @@ def main():
          'event already published, even from another outlet. Reply {"pick": null} if nothing is good '
          "enough: an empty slot is fine, filler is not."},
         {"role": "user", "content": "Candidates:\n" + listing + "\n\nAlready published:\n" + recent},
-    ])) or {}
-    idx = pick.get("pick")
-    if not isinstance(idx, int) or idx < 0 or idx >= len(cands):
-        log("model declined this slot: %s" % pick.get("reason", "no reason given"))
-        summary("Slot skipped: %s" % pick.get("reason", "nothing cleared the bar"))
-        return 0
-    chosen = cands[idx]
-    log("chosen: [%s] %s" % (chosen["source"], chosen["title"]))
+    ])) or {})
+    if chosen is None:
+        idx = pick.get("pick")
+        if not isinstance(idx, int) or idx < 0 or idx >= len(cands):
+            log("model declined this slot: %s" % pick.get("reason", "no reason given"))
+            summary("Slot skipped: %s" % pick.get("reason", "nothing cleared the bar"))
+            return 0
+        chosen = cands[idx]
+        log("chosen: [%s] %s" % (chosen["source"], chosen["title"]))
 
     try:
         article = strip_tags(http_get(chosen["link"], timeout=25).decode("utf8", "ignore"))
@@ -454,6 +466,8 @@ def main():
 
     if os.environ.get("DRY_RUN") == "1":
         log("dry run: not committing")
+        log("card the run would have published:")
+        log(json.dumps(card, ensure_ascii=False, indent=1))
         return 0
 
     def git(*args):
