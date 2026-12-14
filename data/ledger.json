@@ -1,6 +1,36 @@
 {
- "count": 20,
+ "count": 22,
  "published": [
+  {
+   "id": "reportertv-2026-12-15-0e5735",
+   "ledger_id": "reportertv-2026-12-15-0e5735",
+   "source": "ReporterTV",
+   "title": "സൗദിയിൽ ഒരാഴ്ചയ്ക്കിടെ 8,797 പേർ അറസ്റ്റിൽ; താമസ, തൊഴിൽ, അതിർത്തി നിയമലംഘനങ്ങൾ",
+   "url": "https://www.reporterlive.com/gulf/saudi-arabia/2026/12/14/saudi-arabia-arrests-8797-residency-labour-and-border-law-violators-in-one-week",
+   "keys": [
+    "saudi arabia",
+    "residency violation",
+    "deportation",
+    "expatriates",
+    "labour law"
+   ],
+   "published": "2026-12-15T01:14:09+05:30"
+  },
+  {
+   "id": "reportertv-2026-12-15-40f5bd",
+   "ledger_id": "reportertv-2026-12-15-40f5bd",
+   "source": "ReporterTV",
+   "title": "ജി20 ഉച്ചകോടിക്ക് മിയാമിയിൽ തുടക്കം; യുദ്ധത്തിനല്ല സമാധാനത്തിന് മുൻഗണനയെന്ന് ട്രംപ്",
+   "url": "https://www.reporterlive.com/topnews/international/2026/12/14/g20-summit-miami-donald-trump-peace-policy",
+   "keys": [
+    "g20 summit",
+    "miami",
+    "trump",
+    "ukraine",
+    "iran"
+   ],
+   "published": "2026-12-15T01:13:36+05:30"
+  },
   {
    "id": "reportertv-2026-12-14-fc7a87",
    "ledger_id": "reportertv-2026-12-14-fc7a87",
