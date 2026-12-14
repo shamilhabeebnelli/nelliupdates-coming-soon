@@ -1,6 +1,36 @@
 {
- "count": 18,
+ "count": 20,
  "published": [
+  {
+   "id": "reportertv-2026-12-14-fc7a87",
+   "ledger_id": "reportertv-2026-12-14-fc7a87",
+   "source": "ReporterTV",
+   "title": "ബിയർ വിൽപനയിൽ 18 ശതമാനം വളർച്ച; കേരളത്തിൽ 25 ശതമാനം കൂടി",
+   "url": "https://www.reporterlive.com/business-news/economy-news/2026/12/14/beer-consumption-increases-25-percent-in-kerala",
+   "keys": [
+    "beer sales",
+    "kerala",
+    "brewers association",
+    "excise",
+    "karnataka"
+   ],
+   "published": "2026-12-14T20:26:15+05:30"
+  },
+  {
+   "id": "reportertv-2026-12-14-64e570",
+   "ledger_id": "reportertv-2026-12-14-64e570",
+   "source": "ReporterTV",
+   "title": "ഏക സിവിൽ കോഡ് ബിൽ പാസാക്കി രാജസ്ഥാൻ; യുസിസി നിയമമാക്കുന്ന അഞ്ചാമത്തെ സംസ്ഥാനം",
+   "url": "https://www.reporterlive.com/topnews/national/2026/12/14/rajasthan-passes-uniform-civil-code-bill-2026-congress-walkout",
+   "keys": [
+    "uniform civil code",
+    "rajasthan",
+    "ucc bill",
+    "congress",
+    "bhajanlal sharma"
+   ],
+   "published": "2026-12-14T20:26:14+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-14-585a8a",
    "ledger_id": "mathrubhumi-2026-12-14-585a8a",
