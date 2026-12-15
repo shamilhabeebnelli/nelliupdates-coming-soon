@@ -1,6 +1,36 @@
 {
- "count": 30,
+ "count": 32,
  "published": [
+  {
+   "id": "reportertv-2026-12-16-6a1e39",
+   "ledger_id": "reportertv-2026-12-16-6a1e39",
+   "source": "ReporterTV",
+   "title": "90 ലക്ഷം രൂപ കൈക്കൂലി ആവശ്യപ്പെട്ടെന്ന പരാതി; മൂന്ന് ഇഡി ഉദ്യോഗസ്ഥരെ സിബിഐ അറസ്റ്റ് ചെയ്തു",
+   "url": "https://www.reporterlive.com/topnews/national/2026/12/15/cbi-arrests-three-ed-officials-over-90-lakh-bribery-allegation",
+   "keys": [
+    "cbi",
+    "ed officials",
+    "bribery",
+    "deepanshu gupta",
+    "delhi"
+   ],
+   "published": "2026-12-16T00:59:04+05:30"
+  },
+  {
+   "id": "reportertv-2026-12-16-c421dc",
+   "ledger_id": "reportertv-2026-12-16-c421dc",
+   "source": "ReporterTV",
+   "title": "മമതയുടെ പുസ്തകങ്ങൾ സർക്കാർ ലൈബ്രറികളിൽനിന്ന് നീക്കി; നിയമസഭയിൽ അറിയിച്ച് മന്ത്രി",
+   "url": "https://www.reporterlive.com/topnews/national/2026/12/15/mamata-banerjee-books-removed-from-west-bengal-government-libraries",
+   "keys": [
+    "west bengal",
+    "mamata banerjee",
+    "library",
+    "books removed",
+    "assembly"
+   ],
+   "published": "2026-12-16T00:58:56+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-15-5f8917",
    "ledger_id": "mathrubhumi-2026-12-15-5f8917",
