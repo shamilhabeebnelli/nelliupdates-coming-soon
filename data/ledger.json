@@ -1,6 +1,36 @@
 {
- "count": 26,
+ "count": 28,
  "published": [
+  {
+   "id": "chandrika-2026-12-15-7afc5c",
+   "ledger_id": "chandrika-2026-12-15-7afc5c",
+   "source": "Chandrika",
+   "title": "മെഡൽ ശുപാർശയിൽ ജവാന്മാരുടെ ജാതിപ്പേര് ആവശ്യപ്പെട്ട് സിആർപിഎഫ്; വിവാദത്തിൽ",
+   "url": "https://chandrikadaily.com/casteandreligion-serviceofsoldiers-crpfseeksthecaste-presidentsservicemedals.html",
+   "keys": [
+    "crpf",
+    "medal",
+    "caste",
+    "republic day",
+    "president medal"
+   ],
+   "published": "2026-12-15T16:28:12+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-15-bf23d2",
+   "ledger_id": "mathrubhumi-2026-12-15-bf23d2",
+   "source": "Mathrubhumi",
+   "title": "പ്രശസ്ത ഹോക്കി പരിശീലകൻ എം പി ജവഹർ അന്തരിച്ചു; സംസ്കാരം 17ന്",
+   "url": "https://www.mathrubhumi.com/news/kerala/hockey-coach-mp-jawahar-passes-away-mzed59x1",
+   "keys": [
+    "hockey",
+    "coach",
+    "alappuzha",
+    "mp jawahar",
+    "obituary"
+   ],
+   "published": "2026-12-15T16:28:10+05:30"
+  },
   {
    "id": "reportertv-2026-12-15-662400",
    "ledger_id": "reportertv-2026-12-15-662400",
