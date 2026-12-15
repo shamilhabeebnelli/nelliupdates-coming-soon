@@ -1,6 +1,36 @@
 {
- "count": 24,
+ "count": 26,
  "published": [
+  {
+   "id": "reportertv-2026-12-15-662400",
+   "ledger_id": "reportertv-2026-12-15-662400",
+   "source": "ReporterTV",
+   "title": "ചേരാനല്ലൂർ കേസിൽ സർക്കാർ പ്രതിക്കൊപ്പം നിന്നെന്ന് ആരോപണം; അഭിഭാഷകൻ എം ആർ അഭിലാഷ് രംഗത്ത്",
+   "url": "https://www.reporterlive.com/topnews/kerala/2026/12/15/cheranalloor-accident-case-mr-abhilash-allegations-kerala-government",
+   "keys": [
+    "cheranalloor",
+    "kerala government",
+    "supreme court",
+    "abhilash",
+    "accident case"
+   ],
+   "published": "2026-12-15T12:28:04+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-15-d2cd5b",
+   "ledger_id": "mathrubhumi-2026-12-15-d2cd5b",
+   "source": "Mathrubhumi",
+   "title": "വനിതാ സംവരണ ഹർജിക്ക് അടിയന്തര വിചാരണ നിഷേധിച്ച് സുപ്രീം കോടതി; ജനുവരി ആറിന് പരിഗണിക്കും",
+   "url": "https://www.mathrubhumi.com/news/india/supreme-court-womens-reservation-plea-hearing-aaibta1c",
+   "keys": [
+    "supreme court",
+    "women reservation",
+    "delimitation",
+    "judicial review",
+    "priyanka dwivedi"
+   ],
+   "published": "2026-12-15T12:28:04+05:30"
+  },
   {
    "id": "reportertv-2026-12-15-b48b26",
    "ledger_id": "reportertv-2026-12-15-b48b26",
