@@ -1,6 +1,36 @@
 {
- "count": 22,
+ "count": 24,
  "published": [
+  {
+   "id": "reportertv-2026-12-15-b48b26",
+   "ledger_id": "reportertv-2026-12-15-b48b26",
+   "source": "ReporterTV",
+   "title": "ഇന്ത്യ-അമേരിക്ക വ്യാപാര കരാർ ഒപ്പുവെച്ചു; 2030ഓടെ 500 ബില്യൺ ഡോളർ ലക്ഷ്യം",
+   "url": "https://www.reporterlive.com/topnews/international/2026/12/15/india-us-trade-deal-modi-trump-sign",
+   "keys": [
+    "india us trade",
+    "modi trump",
+    "tariff",
+    "g20",
+    "exports"
+   ],
+   "published": "2026-12-15T08:27:13+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-15-e37857",
+   "ledger_id": "mathrubhumi-2026-12-15-e37857",
+   "source": "Mathrubhumi",
+   "title": "ചൈനയിലെ ഗാൻസുവിൽ 5.8 തീവ്രതയുള്ള ഭൂകമ്പം; 62 പേർ മരിച്ചു, 121 പേർക്ക് പരിക്ക്",
+   "url": "https://www.mathrubhumi.com/environment/news/china-earthquake-gansu-province-death-toll-kd5ek7ye",
+   "keys": [
+    "china earthquake",
+    "gansu",
+    "huining",
+    "death toll",
+    "rescue"
+   ],
+   "published": "2026-12-15T08:27:12+05:30"
+  },
   {
    "id": "reportertv-2026-12-15-0e5735",
    "ledger_id": "reportertv-2026-12-15-0e5735",
