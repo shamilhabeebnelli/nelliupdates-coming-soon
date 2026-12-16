@@ -1,6 +1,36 @@
 {
- "count": 34,
+ "count": 36,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-16-aedbcc",
+   "ledger_id": "mathrubhumi-2026-12-16-aedbcc",
+   "source": "Mathrubhumi",
+   "title": "ഡ്രൈവറില്ലാ കാറുകൾ ഇന്ത്യയിൽ അനുവദിക്കില്ല; നിലപാട് ആവർത്തിച്ച് ഗഡ്കരി",
+   "url": "https://www.mathrubhumi.com/auto/news/nitin-gadkari-bans-driverless-cars-india-jobs-l49wjle5",
+   "keys": [
+    "gadkari",
+    "driverless cars",
+    "autonomous vehicles",
+    "driving training",
+    "road safety"
+   ],
+   "published": "2026-12-16T12:27:34+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-16-d49ef5",
+   "ledger_id": "mathrubhumi-2026-12-16-d49ef5",
+   "source": "Mathrubhumi",
+   "title": "സത്യം വർമയുടെ കരുതൽ തടങ്കൽ റദ്ദാക്കിയ വിധിക്കെതിരെ യുപി സർക്കാർ സുപ്രീം കോടതിയിൽ",
+   "url": "https://www.mathrubhumi.com/news/india/up-government-challenges-high-court-verdict-in-supreme-court-satyam-verma-case-gwh2z1s1",
+   "keys": [
+    "satyam verma",
+    "nsa",
+    "uttar pradesh",
+    "supreme court",
+    "allahabad high court"
+   ],
+   "published": "2026-12-16T12:27:26+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-16-ab8748",
    "ledger_id": "mathrubhumi-2026-12-16-ab8748",
