@@ -1,6 +1,36 @@
 {
- "count": 36,
+ "count": 38,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-16-6fdbef",
+   "ledger_id": "mathrubhumi-2026-12-16-6fdbef",
+   "source": "Mathrubhumi",
+   "title": "വായ്പാ ആവശ്യം കൂടുന്നു; സ്ഥിര നിക്ഷേപ പലിശ ഉയർത്തി എസ്ബിഐ ഉൾപ്പെടെയുള്ള ബാങ്കുകൾ",
+   "url": "https://www.mathrubhumi.com/money/personal-finance/banks-raise-fixed-deposit-interest-rates-credit-demand-sgcdwnbz",
+   "keys": [
+    "fixed deposit",
+    "sbi",
+    "interest rate",
+    "repo rate",
+    "personal finance"
+   ],
+   "published": "2026-12-16T16:28:38+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-16-b3e357",
+   "ledger_id": "mathrubhumi-2026-12-16-b3e357",
+   "source": "Mathrubhumi",
+   "title": "കശ്മീരി പണ്ഡിറ്റുകൾ ജമ്മു കശ്മീർ നിയമസഭയിൽ; എൽജി അഞ്ച് പേരെ നാമനിർദേശം ചെയ്തത് വിവാദത്തിൽ",
+   "url": "https://www.mathrubhumi.com/news/india/jk-lg-nominates-kashmiri-pandits-mlas-gwud76l9",
+   "keys": [
+    "jammu kashmir",
+    "kashmiri pandits",
+    "mla nomination",
+    "manoj sinha",
+    "assembly"
+   ],
+   "published": "2026-12-16T16:28:21+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-16-aedbcc",
    "ledger_id": "mathrubhumi-2026-12-16-aedbcc",
