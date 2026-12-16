@@ -1,6 +1,36 @@
 {
- "count": 40,
+ "count": 42,
  "published": [
+  {
+   "id": "chandrika-2026-12-17-d935d0",
+   "ledger_id": "chandrika-2026-12-17-d935d0",
+   "source": "Chandrika",
+   "title": "ലങ്കയ്ക്കെതിരെ 96 റൺസ് വിജയം; ഒരു എതിരാളിക്കെതിരെ 100 ഏകദിന വിജയങ്ങളുള്ള ആദ്യ ടീമായി ഇന്ത്യ",
+   "url": "https://chandrikadaily.com/india-beat-srilanka-in-second-odi.html",
+   "keys": [
+    "india sri lanka",
+    "odi",
+    "siraj",
+    "rohit sharma",
+    "chinnaswamy"
+   ],
+   "published": "2026-12-17T00:59:06+05:30"
+  },
+  {
+   "id": "reportertv-2026-12-17-565b56",
+   "ledger_id": "reportertv-2026-12-17-565b56",
+   "source": "ReporterTV",
+   "title": "അട്ടപ്പാടിക്ക് പ്രത്യേക പാക്കേജ്; ശിശുമരണവും പട്ടയപ്രശ്നവും പരിഹരിക്കുമെന്ന് മുഖ്യമന്ത്രി",
+   "url": "https://www.reporterlive.com/topnews/kerala/2026/12/16/attappady-special-package-vd-satheesan",
+   "keys": [
+    "attappady",
+    "special package",
+    "vd satheesan",
+    "infant deaths",
+    "patta"
+   ],
+   "published": "2026-12-17T00:58:55+05:30"
+  },
   {
    "id": "suprabhaatham-2026-12-16-d7abde",
    "ledger_id": "suprabhaatham-2026-12-16-d7abde",
