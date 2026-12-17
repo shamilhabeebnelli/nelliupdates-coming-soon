@@ -1,6 +1,36 @@
 {
- "count": 42,
+ "count": 44,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-17-b5fb7f",
+   "ledger_id": "mathrubhumi-2026-12-17-b5fb7f",
+   "source": "Mathrubhumi",
+   "title": "ചരക്കുകടത്ത് നിരോധനം; ലക്ഷദ്വീപിൽ ഭക്ഷ്യക്ഷാമം, കടകളും ഹോട്ടലുകളും പൂട്ടുന്നു",
+   "url": "https://www.mathrubhumi.com/news/kerala/lakshadweep-food-shortage-cargo-ban-ei76nbco",
+   "keys": [
+    "lakshadweep",
+    "food shortage",
+    "cargo ban",
+    "beypore",
+    "sailing vessels"
+   ],
+   "published": "2026-12-17T08:27:18+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-17-8ffd50",
+   "ledger_id": "mathrubhumi-2026-12-17-8ffd50",
+   "source": "Mathrubhumi",
+   "title": "'സോഷ്യലിസ്റ്റ്', 'മതേതരം' ഒഴിവാക്കണമെന്ന ഹർജി വീണ്ടും തള്ളി സുപ്രീം കോടതി",
+   "url": "https://www.mathrubhumi.com/news/india/supreme-court-rejects-plea-against-socialist-secular-preamble-a20vqi6f",
+   "keys": [
+    "supreme court",
+    "preamble",
+    "socialist secular",
+    "article 368",
+    "subramanian swamy"
+   ],
+   "published": "2026-12-17T08:27:10+05:30"
+  },
   {
    "id": "chandrika-2026-12-17-d935d0",
    "ledger_id": "chandrika-2026-12-17-d935d0",
