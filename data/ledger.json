@@ -1,6 +1,36 @@
 {
- "count": 54,
+ "count": 56,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-18-a2e4ec",
+   "ledger_id": "mathrubhumi-2026-12-18-a2e4ec",
+   "source": "Mathrubhumi",
+   "title": "അസൻസോൾ ഖനിദുരന്തം: ആറ് മൃതദേഹങ്ങൾകൂടി കണ്ടെടുത്തു; മരണസംഖ്യ 42 ആയി",
+   "url": "https://www.mathrubhumi.com/news/india/asansol-kulti-mine-disaster-death-toll-rises-to-42-arnold-dix-neyd6met",
+   "keys": [
+    "asansol",
+    "kulti mine",
+    "west bengal",
+    "mine disaster",
+    "death toll"
+   ],
+   "published": "2026-12-18T12:30:45+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-18-5822a7",
+   "ledger_id": "mathrubhumi-2026-12-18-5822a7",
+   "source": "Mathrubhumi",
+   "title": "ആമസോണിന്റെ 10.2 കോടി രേഖകൾ കൈവശമുണ്ടെന്ന് ഹാക്കർമാർ; ചോർച്ചയ്ക്ക് തെളിവില്ലെന്ന് കമ്പനി",
+   "url": "https://www.mathrubhumi.com/technology/news/n0n-ransomware-claims-102m-amazon-records-threat-igeeww1l",
+   "keys": [
+    "amazon",
+    "ransomware",
+    "data breach",
+    "n0n",
+    "cyber attack"
+   ],
+   "published": "2026-12-18T12:30:45+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-18-f0302d",
    "ledger_id": "mathrubhumi-2026-12-18-f0302d",
