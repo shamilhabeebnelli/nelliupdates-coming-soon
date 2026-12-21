@@ -1,6 +1,36 @@
 {
- "count": 83,
+ "count": 85,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-21-57afe3",
+   "ledger_id": "mathrubhumi-2026-12-21-57afe3",
+   "source": "Mathrubhumi",
+   "title": "ചൈനയിൽ മെർസ് ബാധിച്ച് ഒരാൾ മരിച്ചു; 11 വർഷത്തിനുശേഷം രോഗം വീണ്ടും സ്ഥിരീകരിച്ചു",
+   "url": "https://www.mathrubhumi.com/health/news/china-mers-virus-death-ro1tyhid",
+   "keys": [
+    "mers",
+    "china",
+    "virus",
+    "urumqi",
+    "who"
+   ],
+   "published": "2026-12-21T12:31:34+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-21-d1b653",
+   "ledger_id": "mathrubhumi-2026-12-21-d1b653",
+   "source": "Mathrubhumi",
+   "title": "പ്രതിഷേധത്തിനിടെ ശീതകാല സമ്മേളനത്തിന് തുടക്കം; സഭ നിർത്തിവെക്കില്ലെന്ന് സ്പീക്കർ, ഖാർഗെയുടെ വിമർശനം",
+   "url": "https://www.mathrubhumi.com/news/india/parliament-winter-session-begins-protests-modi-kharge-ln24ossu",
+   "keys": [
+    "parliament",
+    "winter session",
+    "kharge",
+    "modi",
+    "opposition protest"
+   ],
+   "published": "2026-12-21T12:31:18+05:30"
+  },
   {
    "id": "suprabhaatham-2026-12-21-6a3afa",
    "ledger_id": "suprabhaatham-2026-12-21-6a3afa",
