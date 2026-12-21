@@ -1,6 +1,36 @@
 {
- "count": 95,
+ "count": 97,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-22-66cc9e",
+   "ledger_id": "mathrubhumi-2026-12-22-66cc9e",
+   "source": "Mathrubhumi",
+   "title": "യുപി സീറ്റ് വിഭജനം: എസ്പി-കോൺഗ്രസ് ചർച്ച 'അനുകൂലം'; നാളെയും കൂടിക്കാഴ്ച",
+   "url": "https://www.mathrubhumi.com/news/india/sp-congress-up-assembly-election-seat-sharing-talks-wglasmzl",
+   "keys": [
+    "up election",
+    "seat sharing",
+    "samajwadi party",
+    "congress",
+    "akhilesh"
+   ],
+   "published": "2026-12-22T01:01:42+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-22-99213e",
+   "ledger_id": "mathrubhumi-2026-12-22-99213e",
+   "source": "Mathrubhumi",
+   "title": "ശബരിമലയിൽ മന്ത്രിയുടെയും പോലീസിന്റെയും കണക്കുകളിൽ വലിയ വ്യത്യാസം; പ്രതിദിന പരിധി 90,000 പേർ",
+   "url": "https://www.mathrubhumi.com/news/kerala/sabarimala-pilgrim-count-discrepancy-minister-vs-police-fcs39h2w",
+   "keys": [
+    "sabarimala",
+    "pilgrim count",
+    "chennithala",
+    "police records",
+    "high court cap"
+   ],
+   "published": "2026-12-22T01:01:17+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-21-3a4f83",
    "ledger_id": "mathrubhumi-2026-12-21-3a4f83",
