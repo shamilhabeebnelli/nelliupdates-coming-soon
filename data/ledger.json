@@ -1,6 +1,36 @@
 {
- "count": 99,
+ "count": 101,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-22-56b5f0",
+   "ledger_id": "mathrubhumi-2026-12-22-56b5f0",
+   "source": "Mathrubhumi",
+   "title": "വിദേശികൾക്കും ഒ.സി.ഐ ഉടമകൾക്കും സമരങ്ങളിൽ വിലക്ക്; അനധികൃത തൊഴിലാളികൾക്ക് ജോലി നൽകിയാൽ 50,000 രൂപ പിഴ",
+   "url": "https://www.mathrubhumi.com/news/india/centre-bars-foreigners-oci-cardholders-protests-india-pknpmr19",
+   "keys": [
+    "immigration rules",
+    "oci",
+    "foreigners",
+    "protest ban",
+    "imran khan"
+   ],
+   "published": "2026-12-22T10:13:41+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-22-102fad",
+   "ledger_id": "mathrubhumi-2026-12-22-102fad",
+   "source": "Mathrubhumi",
+   "title": "കുവൈത്തിലെ യുഎസ് താവളത്തിൽ ഇറാൻ മിസൈൽ ആക്രമണം; പാട്രിയറ്റ് സംവിധാനം ലക്ഷ്യമിട്ടതായി ഐആർജിസി",
+   "url": "https://www.mathrubhumi.com/news/world/iran-missile-attack-kuwait-military-base-k6e80hn9",
+   "keys": [
+    "iran",
+    "kuwait",
+    "missile attack",
+    "patriot",
+    "us base"
+   ],
+   "published": "2026-12-22T10:11:32+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-22-1e0c0d",
    "ledger_id": "mathrubhumi-2026-12-22-1e0c0d",
