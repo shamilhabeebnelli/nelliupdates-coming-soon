@@ -1,6 +1,34 @@
 {
- "count": 113,
+ "count": 115,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-23-259f3d",
+   "ledger_id": "mathrubhumi-2026-12-23-259f3d",
+   "source": "Mathrubhumi",
+   "title": "ഇന്ത്യയുടെ ആദ്യ 10-ക്യുബിറ്റ് ക്വാണ്ടം പ്രോസസർ പുറത്തിറക്കി; നിർമാണം തദ്ദേശീയം",
+   "url": "https://www.mathrubhumi.com/technology/news/india-first-10-qubit-quantum-processor-andhra-pradesh-rdwf1h2i",
+   "keys": [
+    "quantum processor",
+    "andhra pradesh",
+    "chandrababu naidu",
+    "10 qubit"
+   ],
+   "published": "2026-12-23T00:55:29+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-23-a4097d",
+   "ledger_id": "mathrubhumi-2026-12-23-a4097d",
+   "source": "Mathrubhumi",
+   "title": "ശ്രീനാഥ് ഭാസിക്കെതിരേ എൻഡിപിഎസ് കേസ്; രക്തപരിശോധനയിലും രാസലഹരി പോസിറ്റീവ്",
+   "url": "https://www.mathrubhumi.com/crime/news/sreenath-bhasi-car-accident-drug-test-positive-kochi-lp1u43zb",
+   "keys": [
+    "sreenath bhasi",
+    "ndps",
+    "kochi",
+    "drug test"
+   ],
+   "published": "2026-12-23T00:54:13+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-22-44f08e",
    "ledger_id": "mathrubhumi-2026-12-22-44f08e",
