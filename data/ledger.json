@@ -1,6 +1,34 @@
 {
- "count": 111,
+ "count": 113,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-22-44f08e",
+   "ledger_id": "mathrubhumi-2026-12-22-44f08e",
+   "source": "Mathrubhumi",
+   "title": "ഇന്ത്യയുടെ വളർച്ച കണ്ട് പാകിസ്താൻ നോക്കിനിന്നുവെന്ന് ഷെഹ്ബാസ് ഷെരീഫ്",
+   "url": "https://www.mathrubhumi.com/news/world/shehbaz-sharif-praises-india-economic-growth-y2uhdn4d",
+   "keys": [
+    "shehbaz sharif",
+    "pakistan",
+    "india economy",
+    "imf"
+   ],
+   "published": "2026-12-22T22:04:13+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-22-e60fa9",
+   "ledger_id": "mathrubhumi-2026-12-22-e60fa9",
+   "source": "Mathrubhumi",
+   "title": "ഐഎംഡി വെബ്സൈറ്റിനുനേരെ സൈബർ ആക്രമണം; കാലാവസ്ഥാ സേവനങ്ങൾ തടസ്സപ്പെട്ടു",
+   "url": "https://www.mathrubhumi.com/technology/news/imd-website-cyber-attack-weather-services-disrupted-g7g9vlp9",
+   "keys": [
+    "imd",
+    "cyber attack",
+    "weather services",
+    "nic"
+   ],
+   "published": "2026-12-22T22:03:34+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-22-b3ed0d",
    "ledger_id": "mathrubhumi-2026-12-22-b3ed0d",
