@@ -1,6 +1,35 @@
 {
- "count": 126,
+ "count": 128,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-23-89d0ce",
+   "ledger_id": "mathrubhumi-2026-12-23-89d0ce",
+   "source": "Mathrubhumi",
+   "title": "മൊഹാലി കോൺഗ്രസ് അധ്യക്ഷന്റെ കൊലപാതകം; മുഖ്യപ്രതിയെന്ന് സംശയിക്കുന്നയാൾ അറസ്റ്റിൽ",
+   "url": "https://www.mathrubhumi.com/news/india/mohali-congress-president-murder-prime-suspect-arrested-b3zegzef",
+   "keys": [
+    "mohali",
+    "congress",
+    "murder",
+    "punjab",
+    "arrest"
+   ],
+   "published": "2026-12-23T18:25:00+05:30"
+  },
+  {
+   "id": "asianet-2026-12-23-e47820",
+   "ledger_id": "asianet-2026-12-23-e47820",
+   "source": "Asianet",
+   "title": "അട്ടപ്പാടിയിൽ വീണ്ടും ശിശുമരണം; ഏഴ് മാസത്തിനിടെ പതിമൂന്നാമത്തെ കുഞ്ഞിന്റെ മരണം",
+   "url": "https://www.asianetnews.com/kerala-news/infant-death-in-attappadi-articleshow-ayetgse",
+   "keys": [
+    "attappadi",
+    "infant death",
+    "palakkad",
+    "tribal health"
+   ],
+   "published": "2026-12-23T18:24:17+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-23-fbfc3e",
    "ledger_id": "mathrubhumi-2026-12-23-fbfc3e",
