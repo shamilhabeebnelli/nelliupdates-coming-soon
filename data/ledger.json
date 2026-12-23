@@ -1,6 +1,35 @@
 {
- "count": 118,
+ "count": 120,
  "published": [
+  {
+   "id": "asianet-2026-12-23-02d3f8",
+   "ledger_id": "asianet-2026-12-23-02d3f8",
+   "source": "Asianet",
+   "title": "ജിഎൻഎ വൈദ്യുതി ഇടപാട്: മന്ത്രിയുടെ എതിർപ്പ് അവഗണിച്ചെന്ന് റിപ്പോർട്ട്; മുഖ്യമന്ത്രിക്കെതിരേ സംശയം",
+   "url": "https://www.asianetnews.com/kerala-news/gna-power-deal-cm-v-d-satheesan-under-suspicion-report-says-decision-was-taken-ignoring-the-kseb-ministers-objection-articleshow-42z7mq2",
+   "keys": [
+    "gna",
+    "power deal",
+    "kseb",
+    "sunny joseph",
+    "satheesan"
+   ],
+   "published": "2026-12-23T10:14:51+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-23-19a790",
+   "ledger_id": "mathrubhumi-2026-12-23-19a790",
+   "source": "Mathrubhumi",
+   "title": "ബംഗ്ലാദേശിലേക്ക് മടങ്ങാനുള്ള ശ്രമത്തിനിടെ ഷെയ്ഖ് ഹസീനയെ അതിർത്തിയിൽ തടഞ്ഞുവെന്ന് റിപ്പോർട്ട്",
+   "url": "https://www.mathrubhumi.com/news/world/sheikh-hasina-blocked-at-bangladesh-border-returns-to-india-xr9hnss7",
+   "keys": [
+    "sheikh hasina",
+    "bangladesh",
+    "petrapole",
+    "awami league"
+   ],
+   "published": "2026-12-23T10:14:33+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-23-04ccbd",
    "ledger_id": "mathrubhumi-2026-12-23-04ccbd",
