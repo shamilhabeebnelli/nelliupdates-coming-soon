@@ -1,6 +1,35 @@
 {
- "count": 120,
+ "count": 122,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-23-a0a0b9",
+   "ledger_id": "mathrubhumi-2026-12-23-a0a0b9",
+   "source": "Mathrubhumi",
+   "title": "കരൗലിയിൽ കോൺഗ്രസിന് തിരിച്ചടി; ജില്ലാ പരിഷത്ത് അധ്യക്ഷ സ്ഥാനം ബിജെപിക്ക്",
+   "url": "https://www.mathrubhumi.com/news/india/rajastan-zilla-parishad-election-karauli-bjp-win-congress-upset-hljvfbsm",
+   "keys": [
+    "rajasthan",
+    "zilla parishad",
+    "karauli",
+    "congress",
+    "bjp"
+   ],
+   "published": "2026-12-23T12:05:06+05:30"
+  },
+  {
+   "id": "asianet-2026-12-23-bd7bd1",
+   "ledger_id": "asianet-2026-12-23-bd7bd1",
+   "source": "Asianet",
+   "title": "എഡിജിപി എം.ആർ. അജിത് കുമാറിന്റെ സസ്പെൻഷൻ പിൻവലിച്ചു; സർവീസിൽ തിരിച്ചെടുത്തു",
+   "url": "https://www.asianetnews.com/kerala-news/adgp-m-r-ajith-kumar-reinstated-in-service-suspension-revoked-articleshow-v9rinb5",
+   "keys": [
+    "adgp",
+    "ajith kumar",
+    "suspension",
+    "kerala police"
+   ],
+   "published": "2026-12-23T12:04:04+05:30"
+  },
   {
    "id": "asianet-2026-12-23-02d3f8",
    "ledger_id": "asianet-2026-12-23-02d3f8",
