@@ -1,6 +1,36 @@
 {
- "count": 124,
+ "count": 126,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-23-fbfc3e",
+   "ledger_id": "mathrubhumi-2026-12-23-fbfc3e",
+   "source": "Mathrubhumi",
+   "title": "സൊമാറ്റോയ്ക്കും സ്വിഗ്ഗിക്കുമെതിരേ രാജ്യസഭയിൽ ആരോപണം; ഉപഭോക്താക്കളെയും റെസ്റ്റോറന്റുകളെയും ചൂഷണം ചെയ്യുന്നുവെന്ന് എംപി",
+   "url": "https://www.mathrubhumi.com/news/india/raghav-chadha-slams-zomato-swiggy-parliament-hidden-fees-tnh1fhsw",
+   "keys": [
+    "zomato",
+    "swiggy",
+    "platform fee",
+    "rajya sabha",
+    "raghav chadha"
+   ],
+   "published": "2026-12-23T16:14:32+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-23-620767",
+   "ledger_id": "mathrubhumi-2026-12-23-620767",
+   "source": "Mathrubhumi",
+   "title": "കേരളത്തിന് എയിംസ് നൽകുന്ന കാര്യം പരിഗണനയിൽ ഇല്ലെന്ന് കേന്ദ്രം; മന്ത്രിയുടെ മറുപടി പുറത്ത്",
+   "url": "https://www.mathrubhumi.com/news/kerala/keralam-aiims-not-considered-union-health-minister-nadda-ev98o93j",
+   "keys": [
+    "aiims",
+    "nadda",
+    "kerala",
+    "sreekandan",
+    "health"
+   ],
+   "published": "2026-12-23T16:14:10+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-23-f94771",
    "ledger_id": "mathrubhumi-2026-12-23-f94771",
