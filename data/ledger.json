@@ -1,6 +1,36 @@
 {
- "count": 134,
+ "count": 136,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-24-a1b14a",
+   "ledger_id": "mathrubhumi-2026-12-24-a1b14a",
+   "source": "Mathrubhumi",
+   "title": "സിംഗപ്പൂരിൽ ബസ് ഓടിച്ച് 45 വാഹനങ്ങൾ ഇടിച്ചുതകർത്തു; ഇന്ത്യൻ ഡ്രൈവറെ പോലീസ് വെടിവെച്ചുകൊന്നു",
+   "url": "https://www.mathrubhumi.com/news/world/indian-bus-driver-shot-dead-singapore-police-r13vrlyy",
+   "keys": [
+    "singapore",
+    "bus",
+    "shooting",
+    "indian driver",
+    "expressway"
+   ],
+   "published": "2026-12-24T12:16:04+05:30"
+  },
+  {
+   "id": "asianet-2026-12-24-bcefc1",
+   "ledger_id": "asianet-2026-12-24-bcefc1",
+   "source": "Asianet",
+   "title": "ഷെയ്ഖ് ഹസീന ശനിയാഴ്ച ബംഗ്ലാദേശിലേക്ക് മടങ്ങുമെന്ന് റിപ്പോർട്ട്; കരമാർഗം അതിർത്തി കടക്കും",
+   "url": "https://www.asianetnews.com/india-news/sheikh-hasina-plans-to-return-to-bangladesh-on-saturday-articleshow-co5v4el",
+   "keys": [
+    "hasina",
+    "bangladesh",
+    "awami league",
+    "return",
+    "border"
+   ],
+   "published": "2026-12-24T12:15:56+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-24-f0933e",
    "ledger_id": "mathrubhumi-2026-12-24-f0933e",
