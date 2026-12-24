@@ -1,6 +1,36 @@
 {
- "count": 136,
+ "count": 138,
  "published": [
+  {
+   "id": "asianet-2026-12-24-c9a5d2",
+   "ledger_id": "asianet-2026-12-24-c9a5d2",
+   "source": "Asianet",
+   "title": "ഓഹരി വിപണിയിൽ തകർപ്പൻ അരങ്ങേറ്റവുമായി കാൾസ്ബർഗ് ഇന്ത്യ; വില 24 ശതമാനം ഉയർന്നു",
+   "url": "https://www.asianetnews.com/companies/carlsberg-india-stock-market-debut-shares-surge-24-percent-articleshow-azbz0ma",
+   "keys": [
+    "carlsberg india",
+    "ipo",
+    "listing",
+    "beer",
+    "stock market"
+   ],
+   "published": "2026-12-24T14:29:22+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-24-6fdf32",
+   "ledger_id": "mathrubhumi-2026-12-24-6fdf32",
+   "source": "Mathrubhumi",
+   "title": "ഹസീനയെ തടയാൻ വൻനീക്കങ്ങളുമായി ബംഗ്ലാദേശ്; ഇന്ത്യയിൽനിന്നുള്ള ചരക്കുതീവണ്ടി നിർത്തിവെച്ചു",
+   "url": "https://www.mathrubhumi.com/news/world/bangladesh-stops-freight-trains-block-sheikh-hasina-return-mk8d4sci",
+   "keys": [
+    "hasina",
+    "bangladesh",
+    "freight train",
+    "border security",
+    "awami league"
+   ],
+   "published": "2026-12-24T14:29:22+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-24-a1b14a",
    "ledger_id": "mathrubhumi-2026-12-24-a1b14a",
