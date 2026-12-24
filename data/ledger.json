@@ -1,6 +1,36 @@
 {
- "count": 140,
+ "count": 142,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-24-cc6585",
+   "ledger_id": "mathrubhumi-2026-12-24-cc6585",
+   "source": "Mathrubhumi",
+   "title": "പാകിസ്താനിൽ സംസ്കാരച്ചടങ്ങിനിടെ ചാവേറാക്രമണം; 27 പേർ കൊല്ലപ്പെട്ടു",
+   "url": "https://www.mathrubhumi.com/news/world/khyber-suicide-attack-funeral-jargo-kalay-bara-kpv6cn3j",
+   "keys": [
+    "pakistan",
+    "suicide attack",
+    "khyber",
+    "funeral",
+    "blast"
+   ],
+   "published": "2026-12-24T18:23:31+05:30"
+  },
+  {
+   "id": "asianet-2026-12-24-bc4b49",
+   "ledger_id": "asianet-2026-12-24-bc4b49",
+   "source": "Asianet",
+   "title": "ഇന്ത്യയിൽ ഗോതമ്പ് കൃഷി കുത്തനെ കുറയുന്നു; 26 വർഷത്തിനിടയിലെ ഏറ്റവും വലിയ ഇടിവിന് സാധ്യത",
+   "url": "https://www.asianetnews.com/news-money/india-winter-crop-sowing-drops-6-percent-wheat-acreage-falls-articleshow-55fy9bi",
+   "keys": [
+    "wheat",
+    "kharif",
+    "sowing",
+    "agriculture",
+    "food prices"
+   ],
+   "published": "2026-12-24T18:23:25+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-24-9bbdae",
    "ledger_id": "mathrubhumi-2026-12-24-9bbdae",
