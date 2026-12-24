@@ -1,6 +1,36 @@
 {
- "count": 130,
+ "count": 132,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-24-b73a4e",
+   "ledger_id": "mathrubhumi-2026-12-24-b73a4e",
+   "source": "Mathrubhumi",
+   "title": "5,000 രൂപ കൈക്കൂലി വാങ്ങിയ കേസിൽ ഹെൽത്ത് ഇൻസ്പെക്ടർക്ക് ഏഴുവർഷം കഠിനതടവ്",
+   "url": "https://www.mathrubhumi.com/news/kerala/health-inspector-sentenced-7-years-bribery-muvattupuzha-tfx7r2a1",
+   "keys": [
+    "bribe",
+    "health inspector",
+    "muvattupuzha",
+    "vigilance",
+    "conviction"
+   ],
+   "published": "2026-12-24T08:20:20+05:30"
+  },
+  {
+   "id": "asianet-2026-12-24-324d4e",
+   "ledger_id": "asianet-2026-12-24-324d4e",
+   "source": "Asianet",
+   "title": "ഖത്തറിന്റെ എൽഎൻജി കപ്പലിന് നേരെ ഇറാന്റെ ആക്രമണം; സംഘർഷം വർധിപ്പിക്കാനുള്ള നീക്കമെന്ന് ഖത്തർ",
+   "url": "https://www.asianetnews.com/international-news/qatar-accuses-iran-of-striking-lng-tanker-in-gulf-articleshow-rirnxtl",
+   "keys": [
+    "qatar",
+    "iran",
+    "lng",
+    "al shamal",
+    "gulf"
+   ],
+   "published": "2026-12-24T08:20:20+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-23-0894e5",
    "ledger_id": "mathrubhumi-2026-12-23-0894e5",
