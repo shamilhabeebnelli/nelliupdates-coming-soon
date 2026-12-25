@@ -1,6 +1,36 @@
 {
- "count": 148,
+ "count": 150,
  "published": [
+  {
+   "id": "asianet-2026-12-25-2892df",
+   "ledger_id": "asianet-2026-12-25-2892df",
+   "source": "Asianet",
+   "title": "ഉത്തരേന്ത്യയിൽ കനത്ത മൂടൽമഞ്ഞ്; ദില്ലിയിൽ യെല്ലോ അലർട്ട്, വിമാന സർവീസുകൾ താറുമാറായി",
+   "url": "https://www.asianetnews.com/india-news/dense-fog-in-north-india-articleshow-8wzfyg4",
+   "keys": [
+    "delhi fog",
+    "yellow alert",
+    "flights cancelled",
+    "north india",
+    "winter"
+   ],
+   "published": "2026-12-25T10:08:16+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-25-7eeb4c",
+   "ledger_id": "mathrubhumi-2026-12-25-7eeb4c",
+   "source": "Mathrubhumi",
+   "title": "കേരളത്തിൽ സ്വകാര്യ വാഹനങ്ങളുടെ എണ്ണത്തിൽ കുതിപ്പ്; മൂന്ന് വർഷത്തിൽ 26.87 ലക്ഷം പുതിയ വാഹനങ്ങൾ",
+   "url": "https://www.mathrubhumi.com/auto/news/kerala-private-vehicle-registration-surge-2026-jjmls2za",
+   "keys": [
+    "vehicle registration",
+    "kerala",
+    "traffic",
+    "private vehicles",
+    "transport"
+   ],
+   "published": "2026-12-25T10:08:04+05:30"
+  },
   {
    "id": "asianet-2026-12-25-a0d079",
    "ledger_id": "asianet-2026-12-25-a0d079",
