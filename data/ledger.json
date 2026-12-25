@@ -1,6 +1,36 @@
 {
- "count": 158,
+ "count": 160,
  "published": [
+  {
+   "id": "asianet-2026-12-25-a349be",
+   "ledger_id": "asianet-2026-12-25-a349be",
+   "source": "Asianet",
+   "title": "ഷെയ്ഖ് ഹസീന തിങ്കളാഴ്ച മടങ്ങുമെന്ന് അവാമി ലീഗ്; അതിർത്തിയിൽ കനത്ത സുരക്ഷയൊരുക്കി ബംഗ്ലാദേശ്",
+   "url": "https://www.asianetnews.com/international-news/awami-league-announces-sheikh-hasina-will-return-to-bangladesh-on-monday-articleshow-fbxl9ef",
+   "keys": [
+    "sheikh hasina",
+    "awami league",
+    "bangladesh",
+    "benapole",
+    "return"
+   ],
+   "published": "2026-12-25T20:30:37+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-25-96ca11",
+   "ledger_id": "mathrubhumi-2026-12-25-96ca11",
+   "source": "Mathrubhumi",
+   "title": "മേഘാലയയിൽ അനധികൃത കൽക്കരി ഖനിയിൽ സ്ഫോടനം; പത്ത് പേർ മരിച്ചു, നിരവധി തൊഴിലാളികൾ കുടുങ്ങി",
+   "url": "https://www.mathrubhumi.com/news/india/meghalaya-rat-hole-mine-blast-east-jaintia-hills-jkdfi2xq",
+   "keys": [
+    "meghalaya",
+    "rat hole mining",
+    "coal mine blast",
+    "east jaintia hills",
+    "rescue"
+   ],
+   "published": "2026-12-25T20:30:36+05:30"
+  },
   {
    "id": "madhyamam-2026-12-25-3124b3",
    "ledger_id": "madhyamam-2026-12-25-3124b3",
