@@ -1,6 +1,36 @@
 {
- "count": 150,
+ "count": 152,
  "published": [
+  {
+   "id": "madhyamam-2026-12-25-a7df9d",
+   "ledger_id": "madhyamam-2026-12-25-a7df9d",
+   "source": "Madhyamam",
+   "title": "20 വലിയ സംസ്ഥാനങ്ങളിൽ 11 എണ്ണം ശമ്പളവും പെൻഷനും നൽകാൻ കേന്ദ്രത്തെ ആശ്രയിക്കുന്നു",
+   "url": "https://madhyamamonline.com/india/11-states-dependent-on-centre-for-salaries-pensions-chamber-of-trade-and-industry-1585257",
+   "keys": [
+    "state finances",
+    "fiscal deficit",
+    "salaries",
+    "pensions",
+    "cti"
+   ],
+   "published": "2026-12-25T12:30:42+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-25-65de94",
+   "ledger_id": "mathrubhumi-2026-12-25-65de94",
+   "source": "Mathrubhumi",
+   "title": "പുതിയ വിമാനക്കമ്പനികൾക്ക് വഴിയൊരുക്കാൻ കേന്ദ്രം; പൈലറ്റ് നോട്ടീസ് കാലാവധി കുറയ്ക്കാൻ ആലോചന",
+   "url": "https://www.mathrubhumi.com/news/india/india-considers-relaxing-aviation-rules-new-airlines-b73n2doz",
+   "keys": [
+    "aviation",
+    "dgca",
+    "notice period",
+    "pilots",
+    "new airlines"
+   ],
+   "published": "2026-12-25T12:30:42+05:30"
+  },
   {
    "id": "asianet-2026-12-25-2892df",
    "ledger_id": "asianet-2026-12-25-2892df",
