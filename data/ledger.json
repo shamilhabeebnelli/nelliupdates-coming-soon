@@ -1,6 +1,36 @@
 {
- "count": 162,
+ "count": 164,
  "published": [
+  {
+   "id": "asianet-2026-12-26-0c7b29",
+   "ledger_id": "asianet-2026-12-26-0c7b29",
+   "source": "Asianet",
+   "title": "മുന്നിൽ നിന്ന് നയിക്കുന്നവരാണ് മഹത്വം നേടുന്നതെന്ന് അഖിലേഷ്; രാഹുലിന് പരോക്ഷ മറുപടി",
+   "url": "https://www.asianetnews.com/india-news/akhilesh-yadav-reply-to-rahul-gandhi-traitors-remark-india-alliance-on-shaky-in-up-articleshow-hnp9c7y",
+   "keys": [
+    "akhilesh yadav",
+    "rahul gandhi",
+    "samajwadi party",
+    "congress",
+    "uttar pradesh"
+   ],
+   "published": "2026-12-26T08:19:33+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-26-5b1054",
+   "ledger_id": "mathrubhumi-2026-12-26-5b1054",
+   "source": "Mathrubhumi",
+   "title": "കോഴിക്കോട് പുതിയാപ്പയിൽ ഉത്സവത്തിനിടെ വെടിക്കെട്ട് അപകടം; 11 പേർക്ക് പരിക്ക്",
+   "url": "https://www.mathrubhumi.com/news/kerala/kozhikode-temple-fireworks-accident-hoiwk0ag",
+   "keys": [
+    "kozhikode",
+    "puthiyappa",
+    "fireworks accident",
+    "temple festival",
+    "injured"
+   ],
+   "published": "2026-12-26T08:19:33+05:30"
+  },
   {
    "id": "asianet-2026-12-25-48416f",
    "ledger_id": "asianet-2026-12-25-48416f",
