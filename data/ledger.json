@@ -1,6 +1,34 @@
 {
- "count": 187,
+ "count": 189,
  "published": [
+  {
+   "id": "reportertv-2026-12-27-869fa2",
+   "ledger_id": "reportertv-2026-12-27-869fa2",
+   "source": "ReporterTV",
+   "title": "സൗദി ടൂറിസ്റ്റ് വിസയിൽ ഇളവ്; സിംഗിൾ എൻട്രി വിസയിൽ താമസം 30ൽനിന്ന് 90 ദിവസമായി",
+   "url": "https://www.reporterlive.com/gulf/saudi-arabia/2026/12/27/saudi-arabia-tourist-visa-relaxation-gcc-expats-single-entry-stay-90-days",
+   "keys": [
+    "സൗദി അറേബ്യ",
+    "ടൂറിസ്റ്റ് വിസ",
+    "ജിസിസി",
+    "പ്രവാസികൾ"
+   ],
+   "published": "2026-12-27T18:04:20+05:30"
+  },
+  {
+   "id": "asianet-2026-12-27-752f10",
+   "ledger_id": "asianet-2026-12-27-752f10",
+   "source": "Asianet",
+   "title": "കശ്മീരിൽ മഴയും മണ്ണിടിച്ചിലും; ശ്രീനഗർ വിമാനത്താവളത്തിൽ മൂന്നാം ദിവസവും സർവീസുകൾ റദ്ദാക്കി, മലയാളികളടക്കം കുടുങ്ങി",
+   "url": "https://www.asianetnews.com/india-news/severe-cold-snowfall-and-landslides-paralyze-jammu-kashmir-flights-cancelled-several-including-malayalis-stranded-articleshow-f1ipm1n",
+   "keys": [
+    "ജമ്മു കശ്മീർ",
+    "മണ്ണിടിച്ചിൽ",
+    "ശ്രീനഗർ വിമാനത്താവളം",
+    "മലയാളികൾ"
+   ],
+   "published": "2026-12-27T18:03:34+05:30"
+  },
   {
    "id": "asianet-2026-12-27-fcdda0",
    "ledger_id": "asianet-2026-12-27-fcdda0",
