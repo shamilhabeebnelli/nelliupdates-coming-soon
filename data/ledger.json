@@ -1,6 +1,34 @@
 {
- "count": 189,
+ "count": 191,
  "published": [
+  {
+   "id": "reportertv-2026-12-27-333741",
+   "ledger_id": "reportertv-2026-12-27-333741",
+   "source": "ReporterTV",
+   "title": "എൽപിജി ഇറക്കുമതി 15 രാജ്യങ്ങളിലേക്ക് വിപുലീകരിച്ച് ഇന്ത്യ; ഊർജസുരക്ഷ ശക്തിപ്പെടുത്തുന്നു",
+   "url": "https://www.reporterlive.com/business-news/economy-news/2026/12/27/india-expands-lpg-imports-to-15-countries-amid-west-asia-crisis-boosting-energy-security",
+   "keys": [
+    "എൽപിജി",
+    "ഊർജസുരക്ഷ",
+    "ഇറക്കുമതി",
+    "പെട്രോളിയം മന്ത്രാലയം"
+   ],
+   "published": "2026-12-27T20:04:47+05:30"
+  },
+  {
+   "id": "asianet-2026-12-27-222ccf",
+   "ledger_id": "asianet-2026-12-27-222ccf",
+   "source": "Asianet",
+   "title": "ഓട്ടോ മിനിമം ചാർജ് 40 രൂപയാക്കാൻ ശുപാർശ; ടാക്സി നിരക്കുകളും ഉയർത്താൻ പത്മകുമാർ സമിതി റിപ്പോർട്ട് നൽകി",
+   "url": "https://www.asianetnews.com/kerala-news/auto-rickshaw-taxi-minimum-charge-hike-kerala-articleshow-b3z0tgo",
+   "keys": [
+    "ഓട്ടോറിക്ഷ",
+    "ടാക്സി നിരക്ക്",
+    "പത്മകുമാർ സമിതി",
+    "കേരളം"
+   ],
+   "published": "2026-12-27T20:04:45+05:30"
+  },
   {
    "id": "reportertv-2026-12-27-869fa2",
    "ledger_id": "reportertv-2026-12-27-869fa2",
