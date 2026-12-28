@@ -1,6 +1,32 @@
 {
- "count": 203,
+ "count": 205,
  "published": [
+  {
+   "id": "manorama-online-2026-12-28-bb0067",
+   "ledger_id": "manorama-online-2026-12-28-bb0067",
+   "source": "Manorama Online",
+   "title": "ഹവാന ആക്രമണം: ശക്തമായ അപലപനവുമായി ക്യൂബ; സ്വയം പ്രതിരോധിക്കാൻ അവകാശമുണ്ടെന്ന് അധികൃതർ",
+   "url": "https://www.manoramaonline.com/news/latest-news/2026/12/28/cuba-condemns-us-military-attack-havana.html",
+   "keys": [
+    "ക്യൂബ",
+    "യുഎസ് ആക്രമണം",
+    "ഹവാന"
+   ],
+   "published": "2026-12-28T18:05:41+05:30"
+  },
+  {
+   "id": "mathrubhumi-2026-12-28-e08a92",
+   "ledger_id": "mathrubhumi-2026-12-28-e08a92",
+   "source": "Mathrubhumi",
+   "title": "കർണാടകയിൽ 31 പേർക്ക് കുരങ്ങുപനി സ്ഥിരീകരിച്ചു; ഒരു മരണം സംശയിക്കുന്നു",
+   "url": "https://www.mathrubhumi.com/health/news/monkey-fever-outbreak-karnataka-2023-d8slb7ku",
+   "keys": [
+    "കുരങ്ങുപനി",
+    "ഷിവമോഗ",
+    "ആരോഗ്യം"
+   ],
+   "published": "2026-12-28T18:05:06+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-28-2f6c66",
    "ledger_id": "mathrubhumi-2026-12-28-2f6c66",
