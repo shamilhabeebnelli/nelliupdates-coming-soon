@@ -1,6 +1,32 @@
 {
- "count": 201,
+ "count": 203,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-28-2f6c66",
+   "ledger_id": "mathrubhumi-2026-12-28-2f6c66",
+   "source": "Mathrubhumi",
+   "title": "ഭാരതപ്പുഴയിലെ പുൽക്കാടുകൾക്ക് തീപ്പിടിത്തം പതിവാകുന്നു; നിയമവിലക്കും കാര്യമാകുന്നില്ല",
+   "url": "https://www.mathrubhumi.com/palakkad/news/bharathapuzha-grassland-fire-threatens-migratory-birds-pattambi-local3w7fmrym",
+   "keys": [
+    "ഭാരതപ്പുഴ",
+    "പുൽക്കാട് തീപ്പിടിത്തം",
+    "ദേശാടനപ്പക്ഷികൾ"
+   ],
+   "published": "2026-12-28T16:07:15+05:30"
+  },
+  {
+   "id": "manorama-news-2026-12-28-147d14",
+   "ledger_id": "manorama-news-2026-12-28-147d14",
+   "source": "Manorama News",
+   "title": "അതിർത്തി കടക്കാനുള്ള ശ്രമം ഉപേക്ഷിച്ച് ഹസീന; അടുത്ത മാസം വീണ്ടും ശ്രമിക്കും",
+   "url": "https://www.manoramanews.com/india/latest/2026/12/28/sheikh-hasina-returns-india-bangladesh-border-petrapole-benapole-stone-pelting.html",
+   "keys": [
+    "ഷെയ്ഖ് ഹസീന",
+    "ബംഗ്ലാദേശ്",
+    "പെട്രാപോൾ"
+   ],
+   "published": "2026-12-28T16:07:15+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-28-ccbb61",
    "ledger_id": "mathrubhumi-2026-12-28-ccbb61",
