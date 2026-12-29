@@ -4,6 +4,8 @@ A short note for whoever publishes next. The site is a single HTML page built fr
 
 **Card data is one file per ISO week** (since 29 December 2026): `data/cards-YYYY-MM-Www.json`, plus `data/cards-index.json`, which lists the weeks and their counts. A publish run rewrites only the week it publishes into, so the upload is a few hundred KB instead of the whole archive. `data/cards.json` is a full dump refreshed at week close and is not read by the page. Archive pages are now weekly too (`archive-YYYY-MM-Www.html`, split threshold 300KB), so a run uploads only the current week's page. At week close, and on the last slot of a month, refresh the full dump and every week file. If the week files and the page ever disagree, the page is right and the data is fixed to match it.
 
+**Code goes in the same batch as the data it produces.** On 29 December the code that writes the week files was left out of the migration commit while its output was committed; the next run's `git reset --hard` threw the change away and the build died on a missing function, with the site already live on files the repo could no longer rebuild. Commit the code and its data together, and check the code's blob the same way you check the page's.
+
 ## The one command
 
 ```
