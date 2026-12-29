@@ -1,6 +1,8 @@
 # Nelli Updates: how this site publishes
 
-A short note for whoever publishes next. The site is a single HTML page built from `data/cards.json`, served by GitHub Pages at https://nelliupdates.denelli.in/ from this repo (`main`). There is also a longer historical handover in the agent's files; this file is the working summary and lives with the code.
+A short note for whoever publishes next. The site is a single HTML page built from the card data, served by GitHub Pages at https://nelliupdates.denelli.in/ from this repo (`main`). There is also a longer historical handover in the agent's files; this file is the working summary and lives with the code.
+
+**Card data is one file per ISO week** (since 29 December 2026): `data/cards-YYYY-MM-Www.json`, plus `data/cards-index.json`, which lists the weeks and their counts. A publish run rewrites only the week it publishes into, so the upload is a few hundred KB instead of the whole archive. `data/cards.json` is a full dump refreshed at week close and is not read by the page. Archive pages are now weekly too (`archive-YYYY-MM-Www.html`, split threshold 300KB), so a run uploads only the current week's page. At week close, and on the last slot of a month, refresh the full dump and every week file. If the week files and the page ever disagree, the page is right and the data is fixed to match it.
 
 ## The one command
 
@@ -9,7 +11,7 @@ python3 tools/publish.py            # scan feeds, pick, write, validate, commit,
 DRY_RUN=1 python3 tools/publish.py  # same, but build only and print the cards
 ```
 
-That is the whole pipeline. It scans the feeds listed in `SOURCES` at the top of `tools/publish.py`, drops anything already published, asks a model to pick up to `PER_RUN` distinct stories, fetches each article, writes a Malayalam brief, validates it, appends the cards to `data/cards.json`, rebuilds `index.html` and the archive pages, and pushes one commit. It runs from GitHub Actions (`.github/workflows/publish.yml`); the same command works from a laptop with the model keys exported.
+That is the whole pipeline. It scans the feeds listed in `SOURCES` at the top of `tools/publish.py`, drops anything already published, asks a model to pick up to `PER_RUN` distinct stories, fetches each article, writes a Malayalam brief, validates it, appends the cards to the current week's file, rebuilds `index.html` and the archive pages, and pushes one commit. It runs from GitHub Actions (`.github/workflows/publish.yml`); the same command works from a laptop with the model keys exported.
 
 ## Keys it needs
 
@@ -26,7 +28,7 @@ Free-tier ceilings, measured 13 Dec 2026: Gemini 4 Hydrogen is 5 requests a minu
 
 ## The card format
 
-Each entry in `data/cards.json` is one card:
+Each entry in a week file (`data/cards-YYYY-MM-Www.json`) is one card:
 
 ```
 {
@@ -64,12 +66,12 @@ Other rules that are not code: verify every figure, date and name against the ar
 
 ## Dedupe, and its known gap
 
-Dedupe is at the level of the event. The pipeline drops a candidate whose URL is already published, or whose title is 0.5-similar to a published title. **That similarity test is weak across outlets:** on 13 December the same boat accident arrived from Reporter TV and Mathrubhumi with different headlines and both got through. Check the top of `data/cards.json` before publishing a breaking story that another outlet may already have covered.
+Dedupe is at the level of the event. The pipeline drops a candidate whose URL is already published, or whose title is 0.5-similar to a published title. **That similarity test is weak across outlets:** on 13 December the same boat accident arrived from Reporter TV and Mathrubhumi with different headlines and both got through. Check the top of the current week's file before publishing a breaking story that another outlet may already have covered.
 
 ## Traps worth knowing
 
 - Never delete or rename `index.html`; a delete-and-rename leaves a 404 window, and the GitHub upload page silently renames files.
 - The GitHub web editor caps a single commit at about 262,145 bytes, which is why images live in `img/` rather than inline.
-- `index.html` keeps the newest 20 cards and moves older ones to `archive-YYYY-MM.html`; it is built by `build()` in `tools/publish.py`, so do not hand-edit the shell.
+- `index.html` keeps the newest 20 cards and moves older ones to `archive-YYYY-MM-Www.html`; it is built by `build()` in `tools/publish.py`, so do not hand-edit the shell.
 - Commits made by the pipeline are authored `nelli-updates-bot <bot@nelliupdates.denelli.in>`. Commits made in the GitHub web editor show as the owner's account, which is expected.
 - GitHub's `schedule` trigger did not fire once on this repo on 13 December; every automated run that night was started by hand with `workflow_dispatch`. Treat the cron as best-effort.
