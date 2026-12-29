@@ -29,7 +29,7 @@ _pace = [0.0]  # last model call, for spacing requests
 UA = "NelliUpdatesBot/1.0 (+https://nelliupdates.denelli.in)"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 PAGE = 20                 # cards kept on index.html
-SPLIT_BYTES = 1000000     # a monthly archive bigger than this is split by week
+SPLIT_BYTES = 300000      # a monthly archive bigger than this is split by week
 
 CATS = {"kerala": "കേരളം", "india": "ഇന്ത്യ", "world": "ലോകം",
         "business": "ബിസിനസ്", "sports": "സ്പോർട്സ്", "tech": "ടെക്"}
@@ -292,6 +292,67 @@ def page(sel, extra=""):
         s = s.replace('<div class="foot">© 2026 Nelli Updates · nelliupdates.denelli.in</div>',
                       '<div class="foot">© 2026 Nelli Updates · nelliupdates.denelli.in%s</div>' % extra)
     return SHELL_PREFIX + "".join("\n" + card_html(c) for c in sel) + s
+
+
+# ------------------------------------------------------------ data files
+# Cards live in one file per ISO week (data/cards-YYYY-MM-Www.json) plus a small
+# data/cards-index.json that lists the weeks. A slot rewrites only the week it
+# publishes into, so the per-slot upload is the week, not the whole archive.
+# data/cards.json is a full dump refreshed at week close, so the single-file URL
+# keeps working and is never more than a week behind the page.
+
+def week_key(card):
+    try:
+        d = datetime.date.fromisoformat(card["published"][:10])
+    except Exception:
+        return "0000-00-W00"
+    y, w, _ = d.isocalendar()
+    return "%04d-%02d-W%02d" % (y, d.month, w)
+
+
+def week_file(key):
+    return os.path.join(DATA, "cards-%s.json" % key)
+
+
+def index_path():
+    return os.path.join(DATA, "cards-index.json")
+
+
+def load_cards():
+    """Every card, newest first, read from the week files the index lists."""
+    with open(index_path(), encoding="utf8") as f:
+        idx = json.load(f)
+    cards = []
+    for w in sorted(idx["weeks"], key=lambda x: x["week"], reverse=True):
+        with open(os.path.join(DATA, w["file"]), encoding="utf8") as f:
+            cards.extend(json.load(f))
+    cards.sort(key=lambda c: c.get("published") or "", reverse=True)
+    return cards
+
+
+def write_weeks(cards, full_dump=False):
+    """Write every week file and the index. Returns (weeks, bytes written)."""
+    weeks = {}
+    for c in cards:
+        weeks.setdefault(week_key(c), []).append(c)
+    total = 0
+    entries = []
+    for key in sorted(weeks, reverse=True):
+        sel = sorted(weeks[key], key=lambda c: c.get("published") or "", reverse=True)
+        path = week_file(key)
+        body = json.dumps(sel, ensure_ascii=False, indent=1)
+        with open(path, "w", encoding="utf8") as f:
+            f.write(body)
+        total += len(body.encode())
+        entries.append({"week": key, "file": os.path.basename(path), "count": len(sel),
+                        "first": sel[0].get("published"), "last": sel[-1].get("published")})
+    idx = {"count": len(cards), "weeks": entries}
+    with open(index_path(), "w", encoding="utf8") as f:
+        f.write(json.dumps(idx, ensure_ascii=False, indent=1))
+    if full_dump:
+        with open(os.path.join(DATA, "cards.json"), "w", encoding="utf8") as f:
+            f.write(json.dumps(cards, ensure_ascii=False, indent=1))
+    return entries, total
 
 
 def build(cards):
