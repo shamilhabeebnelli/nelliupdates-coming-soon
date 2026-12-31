@@ -1,6 +1,36 @@
 {
- "count": 251,
+ "count": 253,
  "published": [
+  {
+   "id": "mathrubhumi-2026-12-31-9eaac3",
+   "ledger_id": "mathrubhumi-2026-12-31-9eaac3",
+   "source": "Mathrubhumi",
+   "title": "ഗുരേസിൽ രക്ഷാപ്രവർത്തനം വൈകുന്നു; ഔദ്യോഗിക സഹായമെത്തിയിട്ടില്ലെന്ന് മെഹബൂബ മുഫ്തി",
+   "url": "https://www.mathrubhumi.com/news/india/gurez-avalanche-rescue-delays-protest-kashmir-jbtg8csw",
+   "keys": [
+    "ഗുരേസ്",
+    "മെഹബൂബ മുഫ്തി",
+    "ഹിമപാതം",
+    "തുലൈൽ",
+    "പിഡിപി"
+   ],
+   "published": "2026-12-31T18:03:42+05:30"
+  },
+  {
+   "id": "asianet-news-2026-12-31-664bab",
+   "ledger_id": "asianet-news-2026-12-31-664bab",
+   "source": "Asianet News",
+   "title": "റിയാദിന് നേരെ ഹൂതി മിസൈൽ; സൗദി വ്യോമപ്രതിരോധം തകർത്തു",
+   "url": "https://www.asianetnews.com/pravasam/houthi-missiles-and-drones-targeting-riyadh-intercepted-articleshow-4wzfhgu",
+   "keys": [
+    "റിയാദ്",
+    "ഹൂതി",
+    "മിസൈൽ",
+    "വ്യോമപ്രതിരോധം",
+    "സൗദി"
+   ],
+   "published": "2026-12-31T18:03:33+05:30"
+  },
   {
    "id": "asianet-news-2026-12-31-044397",
    "ledger_id": "asianet-news-2026-12-31-044397",
