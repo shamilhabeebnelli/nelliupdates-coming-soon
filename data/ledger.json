@@ -1,6 +1,36 @@
 {
- "count": 255,
+ "count": 257,
  "published": [
+  {
+   "id": "asianet-news-2026-12-31-7ae505",
+   "ledger_id": "asianet-news-2026-12-31-7ae505",
+   "source": "Asianet News",
+   "title": "റിപ്പോർട്ടർ ചാനലിന്റെ സംപ്രേഷണാനുമതി കേന്ദ്രം റദ്ദാക്കി; സംപ്രേഷണം നിലച്ചു",
+   "url": "https://www.asianetnews.com/kerala-news/union-govt-cancels-reporter-tv-channel-broadcasting-permission-articleshow-2nkevi2",
+   "keys": [
+    "റിപ്പോർട്ടർ ചാനൽ",
+    "സംപ്രേഷണാനുമതി",
+    "പ്ലാനറ്റ് കാസ്റ്റ്",
+    "സാബു എം. ജേക്കബ്",
+    "വാർത്താ വിതരണ മന്ത്രാലയം"
+   ],
+   "published": "2026-12-31T22:01:56+05:30"
+  },
+  {
+   "id": "the-week-pti-2026-12-31-c1748a",
+   "ledger_id": "the-week-pti-2026-12-31-c1748a",
+   "source": "The Week (PTI)",
+   "title": "ഗുരേസ് ഹിമപാതം: 31 മൃതദേഹങ്ങൾ കണ്ടെടുത്തു; 25ലധികം പേർ കുടുങ്ങിക്കിടക്കുന്നു",
+   "url": "https://www.theweek.in/wire-updates/national/2026/12/31/31-killed-25-missing-as-avalanche-buries-village-in-j-k-s-gurez-area-bad-weather-halts-rescue-ops.html",
+   "keys": [
+    "ഗുരേസ്",
+    "ഹിമപാതം",
+    "ഗുണ്ട് ഗുൽ ഷെയ്ഖ്",
+    "31 മൃതദേഹം",
+    "ധനസഹായം"
+   ],
+   "published": "2026-12-31T22:01:54+05:30"
+  },
   {
    "id": "mathrubhumi-2026-12-31-eca1a4",
    "ledger_id": "mathrubhumi-2026-12-31-eca1a4",
