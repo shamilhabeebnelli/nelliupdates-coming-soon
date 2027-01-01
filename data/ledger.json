@@ -1,6 +1,36 @@
 {
- "count": 271,
+ "count": 273,
  "published": [
+  {
+   "id": "mathrubhumi-2027-01-01-cb9e03",
+   "ledger_id": "mathrubhumi-2027-01-01-cb9e03",
+   "source": "Mathrubhumi",
+   "title": "കലണ്ടറിൽ അയോധ്യ പുനഃപ്രതിഷ്ഠ ദിനം; സർക്കാരിനെതിരെ വിമർശനം",
+   "url": "https://www.mathrubhumi.com/news/kerala/kerala-govt-calendar-ayodhya-consecration-m-vijin-mla-s7ih1c7x",
+   "keys": [
+    "അയോധ്യ",
+    "കലണ്ടർ",
+    "എം വിജിൻ",
+    "ആർഎസ്എസ്",
+    "പുനഃപ്രതിഷ്ഠ"
+   ],
+   "published": "2027-01-01T22:05:48+05:30"
+  },
+  {
+   "id": "asianet-news-2027-01-01-e8b2e6",
+   "ledger_id": "asianet-news-2027-01-01-e8b2e6",
+   "source": "Asianet News",
+   "title": "കെഎസ്ഇബി ക്യാഷ് കൗണ്ടറുകളിൽ ഇനി യുപിഐ വഴിയും പണമടയ്ക്കാം",
+   "url": "https://www.asianetnews.com/kerala-news/kseb-digital-payment-is-now-available-at-all-section-office-cash-counters-across-kerala-articleshow-q81sub7",
+   "keys": [
+    "കെഎസ്ഇബി",
+    "യുപിഐ",
+    "വൈദ്യുതി ബിൽ",
+    "ക്യാഷ് കൗണ്ടർ",
+    "ഇ-പോസ്"
+   ],
+   "published": "2027-01-01T22:05:35+05:30"
+  },
   {
    "id": "asianet-news-2027-01-01-237d68",
    "ledger_id": "asianet-news-2027-01-01-237d68",
