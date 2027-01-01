@@ -306,8 +306,11 @@ def week_key(card):
         d = datetime.date.fromisoformat(card["published"][:10])
     except Exception:
         return "0000-00-W00"
-    y, w, _ = d.isocalendar()
-    return "%04d-%02d-W%02d" % (y, d.month, w)
+    _, w, _ = d.isocalendar()
+    # Shard by the publish date's own year and month, not the ISO week-year:
+    # 1 Jan 2027 is ISO 2026-W53, and using the ISO year produced cards-2026-01-W53,
+    # a name that reads as January 2026 and sorts before December.
+    return "%04d-%02d-W%02d" % (d.year, d.month, w)
 
 
 def week_file(key):
