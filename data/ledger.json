@@ -1,6 +1,36 @@
 {
- "count": 257,
+ "count": 259,
  "published": [
+  {
+   "id": "asianet-news-2027-01-01-eb46c0",
+   "ledger_id": "asianet-news-2027-01-01-eb46c0",
+   "source": "Asianet News",
+   "title": "ഹോർമുസ് കടലിടുക്കിൽ എണ്ണക്കപ്പലിന് നേരെ ആക്രമണം; രണ്ട് ഇന്ത്യക്കാർ അടക്കം മൂന്നുപേരെ കാണാനില്ല",
+   "url": "https://www.asianetnews.com/international-news/liberia-flagged-oil-tanker-carrying-indian-seafarers-attacked-in-strait-of-hormuz-articleshow-gzf9ev6",
+   "keys": [
+    "ഹോർമുസ്",
+    "എംടി അൽ ഫയ",
+    "ഇന്ത്യൻ നാവികർ",
+    "ഫുജൈറ",
+    "സർബാനന്ദ സോനോവാൾ"
+   ],
+   "published": "2027-01-01T08:02:39+05:30"
+  },
+  {
+   "id": "mathrubhumi-2027-01-01-9f16fa",
+   "ledger_id": "mathrubhumi-2027-01-01-9f16fa",
+   "source": "Mathrubhumi",
+   "title": "ഇടുക്കിയിൽ ഹോം മെയ്ഡ് ചോക്ലേറ്റ് കഴിച്ച് 24 വിദ്യാർഥികൾക്ക് ഭക്ഷ്യവിഷബാധ",
+   "url": "https://www.mathrubhumi.com/news/kerala/idukki-food-poisoning-chocolate-vagamon-uu6xmje2",
+   "keys": [
+    "ഭക്ഷ്യവിഷബാധ",
+    "വാഗമൺ",
+    "ചോക്ലേറ്റ്",
+    "ഇടുക്കി",
+    "മലയിൻകീഴ്"
+   ],
+   "published": "2027-01-01T08:02:11+05:30"
+  },
   {
    "id": "asianet-news-2026-12-31-7ae505",
    "ledger_id": "asianet-news-2026-12-31-7ae505",
