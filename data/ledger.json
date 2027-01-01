@@ -1,6 +1,36 @@
 {
- "count": 259,
+ "count": 261,
  "published": [
+  {
+   "id": "asianet-news-2027-01-01-3ad2f1",
+   "ledger_id": "asianet-news-2027-01-01-3ad2f1",
+   "source": "Asianet News",
+   "title": "പുതുവർഷ ആഘോഷത്തിന് ശേഷം മടങ്ങവേ അപകടങ്ങൾ; കോട്ടയത്തും കാലടിയിലുമായി മൂന്ന് മരണം",
+   "url": "https://www.asianetnews.com/kerala-news/accidents-following-new-year-celebration-3-deaths-at-kottayam-and-ernakulam-articleshow-ab27phg",
+   "keys": [
+    "പുതുവർഷം",
+    "കുര്യനാട്",
+    "കാലടി",
+    "വാഹനാപകടം",
+    "കോട്ടയം"
+   ],
+   "published": "2027-01-01T10:10:03+05:30"
+  },
+  {
+   "id": "asianet-news-2027-01-01-c07246",
+   "ledger_id": "asianet-news-2027-01-01-c07246",
+   "source": "Asianet News",
+   "title": "എറണാകുളം തമ്മനത്ത് വാഹനങ്ങൾക്ക് തീപിടിച്ച് കെട്ടിടത്തിലേക്ക് പടർന്നു; ഒരു ഫയർമാന് പരിക്ക്",
+   "url": "https://www.asianetnews.com/local-news/ernakulam-thammanam-fire-accident-rescue-operations-continue-articleshow-nig2yiw",
+   "keys": [
+    "തമ്മനം",
+    "തീപിടിത്തം",
+    "എറണാകുളം",
+    "ഫയർഫോഴ്സ്",
+    "ഗ്യാസ് സിലിണ്ടർ"
+   ],
+   "published": "2027-01-01T10:09:26+05:30"
+  },
   {
    "id": "asianet-news-2027-01-01-eb46c0",
    "ledger_id": "asianet-news-2027-01-01-eb46c0",
