@@ -1,6 +1,36 @@
 {
- "count": 269,
+ "count": 271,
  "published": [
+  {
+   "id": "asianet-news-2027-01-01-237d68",
+   "ledger_id": "asianet-news-2027-01-01-237d68",
+   "source": "Asianet News",
+   "title": "ഗുരേസ് ദുരന്തം: രണ്ടാം ഹിമപാതത്തിൽ 13 മരണം; കരസേന 120 പേരെ രക്ഷപ്പെടുത്തി",
+   "url": "https://www.asianetnews.com/india-news/another-avalanche-in-jammu-and-kashmir-13-people-died-in-abdulahan-village-articleshow-hgf0uab",
+   "keys": [
+    "ഗുരേസ്",
+    "ഹിമപാത",
+    "അബ്ദുല്ലാഹൻ",
+    "ബന്ദിപ്പൊര",
+    "കരസേന"
+   ],
+   "published": "2027-01-01T20:04:01+05:30"
+  },
+  {
+   "id": "mathrubhumi-2027-01-01-76497a",
+   "ledger_id": "mathrubhumi-2027-01-01-76497a",
+   "source": "Mathrubhumi",
+   "title": "പി.ആർ.എസ് പുതിയ സംവിധാനത്തിലേക്ക്; മിനിറ്റിൽ 1.5 ലക്ഷം ടിക്കറ്റ് ബുക്ക് ചെയ്യാം",
+   "url": "https://www.mathrubhumi.com/travel/news/indian-railways-new-prs-ticket-booking-system-may-15-ebw59xhb",
+   "keys": [
+    "പി.ആർ.എസ്",
+    "റെയിൽവേ",
+    "ടിക്കറ്റ് ബുക്കിങ്",
+    "ബർത്ത്",
+    "ഐ.ആർ.സി.ടി.സി"
+   ],
+   "published": "2027-01-01T20:03:49+05:30"
+  },
   {
    "id": "mathrubhumi-2027-01-01-c57d4a",
    "ledger_id": "mathrubhumi-2027-01-01-c57d4a",
