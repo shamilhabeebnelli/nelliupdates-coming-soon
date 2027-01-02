@@ -1,6 +1,36 @@
 {
- "count": 273,
+ "count": 275,
  "published": [
+  {
+   "id": "asianet-news-2027-01-02-725a03",
+   "ledger_id": "asianet-news-2027-01-02-725a03",
+   "source": "Asianet News",
+   "title": "മൊജ്‌തബ ഖമനെയിയെ ലക്ഷ്യമിട്ട് ഇസ്രായേൽ ആക്രമണം; ഇറാനും പ്രത്യാക്രമണം",
+   "url": "https://www.asianetnews.com/international-news/israel-target-attack-mojtaba-khamanei-trump-confirms-us-participation-articleshow-0320bfs",
+   "keys": [
+    "ഇറാൻ",
+    "ഇസ്രായേൽ",
+    "മൊജ്‌തബ ഖമനെയി",
+    "യുഎസ്",
+    "ഹോർമുസ്"
+   ],
+   "published": "2027-01-02T08:05:46+05:30"
+  },
+  {
+   "id": "asianet-news-2027-01-02-cbfdc2",
+   "ledger_id": "asianet-news-2027-01-02-cbfdc2",
+   "source": "Asianet News",
+   "title": "ആന്ധ്രയിൽ ശബരിമല തീർഥാടകരുടെ കാർ കത്തി; അഞ്ച് അയ്യപ്പഭക്തർ ഉൾപ്പെടെ ഏഴ് മരണം",
+   "url": "https://www.asianetnews.com/india-news/seven-including-five-sabarimala-pilgrims-charred-to-death-after-tanker-lorry-collides-with-cars-in-andhra-articleshow-hsn5kp2",
+   "keys": [
+    "ശബരിമല",
+    "അയ്യപ്പഭക്തർ",
+    "ആന്ധ്രാപ്രദേശ്",
+    "സത്യസായി",
+    "വാഹനാപകടം"
+   ],
+   "published": "2027-01-02T08:05:34+05:30"
+  },
   {
    "id": "mathrubhumi-2027-01-01-cb9e03",
    "ledger_id": "mathrubhumi-2027-01-01-cb9e03",
