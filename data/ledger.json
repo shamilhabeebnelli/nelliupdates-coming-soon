@@ -1,6 +1,36 @@
 {
- "count": 275,
+ "count": 277,
  "published": [
+  {
+   "id": "mathrubhumi-2027-01-02-cab9f7",
+   "ledger_id": "mathrubhumi-2027-01-02-cab9f7",
+   "source": "Mathrubhumi",
+   "title": "കോഴിക്കോട് മാങ്കാവിൽനിന്ന് യുവാവിനെ തട്ടിക്കൊണ്ടുപോയ കാർ ഉപേക്ഷിച്ച നിലയിൽ കണ്ടെത്തി",
+   "url": "https://www.mathrubhumi.com/crime/news/kozhikode-mankavu-youth-kidnapping-car-found-yv68jxnn",
+   "keys": [
+    "കോഴിക്കോട്",
+    "മാങ്കാവ്",
+    "തട്ടിക്കൊണ്ടുപോകൽ",
+    "ചേവായൂർ",
+    "പോലീസ്"
+   ],
+   "published": "2027-01-02T10:05:00+05:30"
+  },
+  {
+   "id": "mathrubhumi-2027-01-02-d7a4bf",
+   "ledger_id": "mathrubhumi-2027-01-02-d7a4bf",
+   "source": "Mathrubhumi",
+   "title": "ഇറാനെതിരെ 'മദർ ഓഫ് ഓൾ ബോംബ്സ്' പ്രയോഗിച്ച് അമേരിക്ക",
+   "url": "https://www.mathrubhumi.com/news/world/us-drops-mother-of-all-bombs-iran-irgc-island-geky3mod",
+   "keys": [
+    "അമേരിക്ക",
+    "ഇറാൻ",
+    "ഐആർജിസി",
+    "ബോംബ്",
+    "ഹോർമുസ്"
+   ],
+   "published": "2027-01-02T10:04:56+05:30"
+  },
   {
    "id": "asianet-news-2027-01-02-725a03",
    "ledger_id": "asianet-news-2027-01-02-725a03",
